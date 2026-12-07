@@ -104,7 +104,7 @@
         <!-- Korean -->
         <div id="lang-ko" class="lang-content">
             <h1>앱 개인정보 처리방침</h1>
-            <p class="effective-date">시행일: 2026년 3월 18일</p>
+            <p class="effective-date">시행일: 2026년 12월 7일</p>
             <p>Gonigon의 어플리케이션은 개인정보보호법에 따라 이용자들의 개인정보 보호 및 권익을 보호하고자 다음과 같은 처리방침을 두고 있습니다.</p>
             <p>당사는 개인정보처리방침을 개정하는 경우 앱 화면 및 웹사이트 공지사항을 통하여 공지할 것입니다.</p>
             <h2>1. 개인정보의 처리 목적</h2>
@@ -137,6 +137,7 @@
             <p>당사의 어플리케이션은 독립 실행 방식의 어플리케이션으로 별도의 서버를 사용하지 않고 있습니다.</p>
             <p>또한 개인정보를 저장하지 않으므로 파기할 것이 없습니다.</p>
             <p>그러나 사용자가 원할 경우 어플리케이션을 삭제함으로써 모든 데이터를 파기할 수 있습니다.</p>
+            <p>일부 앱은 앱 안에서 저장된 데이터를 바로 지우는 기능도 제공합니다(9항 참고).</p>
             <h2>8. 타사 모듈 사용에 대한 안내</h2>
             <p>탑재된 타사 서비스 모듈은 다음과 같습니다.</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -151,6 +152,12 @@
                 <li>이용 목적: 앱 오류 리포팅 및 안정성 분석</li>
                 <li>제공 항목: 개인 식별이 불가능한 형태의 단말기 정보, 충돌 로그</li>
             </ul>
+            <p><strong>Google ML Kit 포즈 인식 (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>제공 회사: Google LLC</li>
+                <li>이용 목적: 기기 안(on-device)에서 영상 속 몸의 자세(관절 위치) 인식 (9항 참고)</li>
+                <li>제공 항목: 영상·이미지·음성·포즈 좌표는 제공되지 않습니다. Google ML Kit 정책에 따라 모델 파일을 내려받고, 기기·앱 정보와 지연 시간 같은 성능 지표 등 진단 정보를 Google 에 보낼 수 있습니다. Google 이 공개한 수집 항목에 영상·이미지 내용이나 포즈 좌표는 없습니다(<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">ML Kit 데이터 공개</a>).</li>
+            </ul>
             <p><strong>크롬 확장 프로그램 "여름이 마우스 커서 &amp; 웹서핑 툴킷" — Google 번역 / Free Dictionary API</strong></p>
             <ul>
                 <li>제공 회사: Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -163,11 +170,22 @@
                 <li>iOS: 설정 &gt; 개인정보 보호 및 보안 &gt; 추적</li>
                 <li>Android: 설정 &gt; Google &gt; 광고</li>
             </ul>
-            <h2>9. 아동 개인정보</h2>
+            <h2 id="on-device-ko">9. 카메라·마이크·사진 접근과 기기 내(on-device) AI 처리</h2>
+            <p>일부 앱은 기기의 카메라·마이크·사진 보관함을 사용하거나 기기 안에서만 동작하는 AI 기능을 제공합니다. 이러한 권한은 필요한 시점에 운영체제의 권한 창으로 동의를 받은 경우에만, 안내한 목적으로만 사용합니다.</p>
+            <p><strong>ChallengeMe (댄스 비교 앱)</strong></p>
+            <ul>
+                <li>카메라: 사용자의 댄스 영상을 녹화하는 데 사용합니다. 마이크: 영상과 함께 소리를 녹음하는 데 사용합니다. 사진 보관함: 갤러리에 있는 영상을 가져오거나, 공유 화면에서 결과 영상·이미지를 저장하는 데 사용합니다.</li>
+                <li>"AI 비교" 기능의 자세 인식은 Google 의 <strong>ML Kit 포즈 인식(Pose Detection)</strong>으로 사용자 기기 안에서만 이루어집니다. Google 공식 문서에도 기기에서 전신 자세를 추적한다고 적혀 있습니다(<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>).</li>
+                <li><strong>영상 프레임, 음성, 추출된 포즈 좌표(관절 33개)는 기기 밖으로 전송되지 않습니다.</strong> 당사는 서버를 운영하지 않으며, 어떤 AI 추론 서버·클라우드 서비스·제3자 AI 서비스로도 보내지 않습니다. 동작 일치도 점수도 앱이 기기 안에서 직접 계산합니다.</li>
+                <li>포즈 모델 파일은 Google ML Kit 정책에 따라 처음 사용할 때 한 번 내려받을 수 있으며, 그 뒤 분석은 네트워크 없이 기기 안에서 이루어집니다.</li>
+                <li>영상, 포즈 데이터, 점수, 앱 설정은 기기의 앱 저장 공간에만 저장되며 당사가 운영하는 클라우드 백업은 없습니다. 앱의 "설정 → 모든 데이터 삭제"로 언제든 지울 수 있고, 앱을 삭제하면 함께 삭제됩니다.</li>
+                <li>영상·음성·포즈 데이터·점수는 Google AdMob 을 포함한 어떤 광고 파트너에게도 공유되지 않습니다. AdMob 이 받는 정보는 8항에 적힌 것뿐입니다.</li>
+            </ul>
+            <h2>10. 아동 개인정보</h2>
             <p>당사의 어플리케이션은 모든 연령대를 대상으로 하며, 어떠한 사용자로부터도 개인정보를 수집하지 않습니다. 앱 내 광고는 Google AdMob의 정책에 따라 표시됩니다.</p>
-            <h2>10. 개인정보 보호책임자</h2>
+            <h2>11. 개인정보 보호책임자</h2>
             <p>이메일: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. 디자인 자료 출처</h2>
+            <h2>12. 디자인 자료 출처</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -179,7 +197,7 @@
         <!-- English -->
         <div id="lang-en" class="lang-content active">
             <h1>App Privacy Policy</h1>
-            <p class="effective-date">Effective Date: March 18, 2026</p>
+            <p class="effective-date">Effective Date: December 7, 2026</p>
             <p>Gonigon's applications have the following privacy policy in place to protect the personal information and rights of users in accordance with applicable privacy laws.</p>
             <p>Any changes to this privacy policy will be announced through the app and this website.</p>
             <h2>1. Purpose of Processing Personal Information</h2>
@@ -212,6 +230,7 @@
             <p>Our applications are standalone applications that do not use separate servers.</p>
             <p>Since we do not store personal information, there is nothing to destroy.</p>
             <p>However, users can destroy all data by deleting the application from their device.</p>
+            <p>Some apps also let users delete stored data directly inside the app (see Section 9).</p>
             <h2>8. Third-Party Modules</h2>
             <p>The following third-party service modules are integrated:</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -226,6 +245,12 @@
                 <li>Purpose: App crash reporting and stability analysis</li>
                 <li>Data provided: Non-personally identifiable device information and crash logs</li>
             </ul>
+            <p><strong>Google ML Kit Pose Detection (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>Provider: Google LLC</li>
+                <li>Purpose: recognizing body pose (joint positions) in videos, on the device (see Section 9)</li>
+                <li>Data provided: no video, image, audio, or pose coordinates. Under Google's ML Kit policy, the SDK may download model files and send diagnostic information to Google, such as device and app information and performance metrics like latency. The data Google lists as collected does not include video or image content or pose coordinates (<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">ML Kit data disclosure</a>).</li>
+            </ul>
             <p><strong>Chrome extension "여름이 마우스 커서 &amp; 웹서핑 툴킷" — Google Translate / Free Dictionary API</strong></p>
             <ul>
                 <li>Provider: Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -238,11 +263,22 @@
                 <li>iOS: Settings &gt; Privacy &amp; Security &gt; Tracking</li>
                 <li>Android: Settings &gt; Google &gt; Ads</li>
             </ul>
-            <h2>9. Children's Privacy</h2>
+            <h2 id="on-device">9. Camera, Microphone, Photo Access and On-Device AI Processing</h2>
+            <p>Some of our apps use the device's camera, microphone, or photo library, or offer AI features that run only on the device. These permissions are used only after the user grants them through the operating system's permission prompt, and only for the stated purpose.</p>
+            <p><strong>ChallengeMe (dance comparison app)</strong></p>
+            <ul>
+                <li>Camera: to record the user's dance video. Microphone: to record sound together with the video. Photo library: to import an existing video from the gallery, or to save a result video or image from the share sheet.</li>
+                <li>Pose recognition for the "AI comparison" feature uses Google's <strong>ML Kit Pose Detection</strong> and runs entirely on the user's device. Google's official documentation states that it performs full body pose tracking on the device (<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>).</li>
+                <li><strong>Video frames, audio, and the extracted pose coordinates (33 joints) never leave the device.</strong> We operate no server, and none of this data is sent to any AI inference server, cloud service, or third-party AI service. The similarity score is also calculated by the app itself on the device.</li>
+                <li>Under Google's ML Kit policy, the pose model file may be downloaded once on first use. After that, analysis runs on the device without a network connection.</li>
+                <li>Videos, pose data, scores, and app settings are stored only in the app's storage on the device, and we operate no cloud backup. Users can delete them at any time with "Settings → Delete all data" in the app; deleting the app removes them as well.</li>
+                <li>Videos, audio, pose data, and scores are never shared with Google AdMob or any other advertising partner. AdMob receives only the information described in Section 8.</li>
+            </ul>
+            <h2>10. Children's Privacy</h2>
             <p>Our applications are intended for all age groups and do not collect personal information from any user. In-app advertisements are displayed in accordance with Google AdMob policies.</p>
-            <h2>10. Privacy Officer</h2>
+            <h2>11. Privacy Officer</h2>
             <p>Email: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. Design Resource Credits</h2>
+            <h2>12. Design Resource Credits</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -254,7 +290,7 @@
         <!-- Chinese -->
         <div id="lang-zh" class="lang-content">
             <h1>应用隐私政策</h1>
-            <p class="effective-date">生效日期：2026年3月18日</p>
+            <p class="effective-date">生效日期：2026年12月7日</p>
             <p>Gonigon的应用程序根据相关隐私法律制定了以下隐私政策，以保护用户的个人信息和权益。</p>
             <p>如本隐私政策有任何变更，将通过应用和本网站进行公告。</p>
             <h2>1. 个人信息的处理目的</h2>
@@ -287,6 +323,7 @@
             <p>我们的应用程序是不使用单独服务器的独立运行应用程序。</p>
             <p>由于我们不存储个人信息，因此没有需要销毁的内容。</p>
             <p>但是，用户可以通过删除应用程序来销毁所有数据。</p>
+            <p>部分应用还提供在应用内直接删除已存储数据的功能（见第9条）。</p>
             <h2>8. 第三方模块</h2>
             <p>集成的第三方服务模块如下：</p>
             <p><strong>Google AdMob SDK（iOS、Android）</strong></p>
@@ -301,6 +338,12 @@
                 <li>用途：应用崩溃报告和稳定性分析</li>
                 <li>提供的数据：无法识别个人身份的设备信息和崩溃日志</li>
             </ul>
+            <p><strong>Google ML Kit 姿势检测（iOS、Android）— ChallengeMe</strong></p>
+            <ul>
+                <li>提供方：Google LLC</li>
+                <li>使用目的：在设备上识别视频中的身体姿势（关节位置）（见第9条）</li>
+                <li>提供的信息：不提供视频、图像、音频或姿势坐标。根据 Google ML Kit 政策，该 SDK 可能会下载模型文件，并向 Google 发送诊断信息，例如设备和应用信息以及延迟等性能指标。Google 公布的收集项目中不包含视频或图像内容及姿势坐标（<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">ML Kit 数据披露</a>）。</li>
+            </ul>
             <p><strong>Chrome 扩展程序“여름이 마우스 커서 &amp; 웹서핑 툴킷” — Google 翻译 / Free Dictionary API</strong></p>
             <ul>
                 <li>提供商：Google LLC（translate.googleapis.com）、Free Dictionary API（api.dictionaryapi.dev）</li>
@@ -313,11 +356,22 @@
                 <li>iOS：设置 &gt; 隐私与安全 &gt; 跟踪</li>
                 <li>Android：设置 &gt; Google &gt; 广告</li>
             </ul>
-            <h2>9. 儿童隐私</h2>
+            <h2 id="on-device-zh">9. 相机、麦克风、照片访问及设备端 AI 处理</h2>
+            <p>我们的部分应用会使用设备的相机、麦克风或相册，或提供仅在设备上运行的 AI 功能。这些权限仅在用户通过操作系统的权限提示同意后使用，且仅用于说明的目的。</p>
+            <p><strong>ChallengeMe（舞蹈对比应用）</strong></p>
+            <ul>
+                <li>相机：用于录制用户的舞蹈视频。麦克风：用于在录像时同时录制声音。相册：用于从相册导入已有视频，或在分享界面中保存结果视频或图片。</li>
+                <li>“AI 对比”功能的姿势识别使用 Google 的 <strong>ML Kit 姿势检测（Pose Detection）</strong>，完全在用户设备上运行。Google 官方文档也说明它在设备上进行全身姿势跟踪（<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>）。</li>
+                <li><strong>视频画面、音频以及提取出的姿势坐标（33个关节）绝不会离开设备。</strong>我们不运营任何服务器，也不会将这些数据发送到任何 AI 推理服务器、云服务或第三方 AI 服务。动作相似度分数同样由应用在设备上自行计算。</li>
+                <li>根据 Google ML Kit 政策，姿势模型文件可能会在首次使用时下载一次，之后的分析无需联网，在设备上完成。</li>
+                <li>视频、姿势数据、分数和应用设置仅保存在设备上的应用存储空间中，我们不提供任何云备份。用户可随时通过应用中的“设置 → 删除所有数据”删除，卸载应用时这些数据也会一并删除。</li>
+                <li>视频、音频、姿势数据和分数绝不会与 Google AdMob 或任何其他广告合作伙伴共享。AdMob 只会收到第8条所述的信息。</li>
+            </ul>
+            <h2>10. 儿童隐私</h2>
             <p>我们的应用程序面向所有年龄段，不收集任何用户的个人信息。应用内广告根据Google AdMob政策显示。</p>
-            <h2>10. 隐私负责人</h2>
+            <h2>11. 隐私负责人</h2>
             <p>电子邮件：<a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. 设计资源来源</h2>
+            <h2>12. 设计资源来源</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -329,7 +383,7 @@
         <!-- Japanese -->
         <div id="lang-ja" class="lang-content">
             <h1>アプリ プライバシーポリシー</h1>
-            <p class="effective-date">施行日：2026年3月18日</p>
+            <p class="effective-date">施行日：2026年12月7日</p>
             <p>Gonigonのアプリケーションは、関連するプライバシー法に基づき、ユーザーの個人情報と権利を保護するため、以下のプライバシーポリシーを定めています。</p>
             <p>本プライバシーポリシーに変更がある場合は、アプリおよび本ウェブサイトを通じてお知らせいたします。</p>
             <h2>1. 個人情報の処理目的</h2>
@@ -362,6 +416,7 @@
             <p>当社のアプリケーションは、別途のサーバーを使用しないスタンドアロンアプリケーションです。</p>
             <p>また、個人情報を保存していないため、破棄するものはありません。</p>
             <p>ただし、ユーザーはアプリケーションを削除することで、すべてのデータを破棄できます。</p>
+            <p>一部のアプリでは、保存されたデータをアプリ内から直接削除することもできます（第9項参照）。</p>
             <h2>8. サードパーティモジュール</h2>
             <p>搭載されているサードパーティサービスモジュールは以下の通りです。</p>
             <p><strong>Google AdMob SDK（iOS、Android）</strong></p>
@@ -376,6 +431,12 @@
                 <li>利用目的：アプリクラッシュレポートおよび安定性分析</li>
                 <li>提供項目：個人識別が不可能な端末情報、クラッシュログ</li>
             </ul>
+            <p><strong>Google ML Kit 姿勢検出（iOS、Android）— ChallengeMe</strong></p>
+            <ul>
+                <li>提供会社：Google LLC</li>
+                <li>利用目的：動画に映る体の姿勢（関節の位置）を端末内で認識するため（第9項参照）</li>
+                <li>提供項目：動画・画像・音声・姿勢座標は提供されません。Google ML Kit のポリシーに基づき、SDK がモデルファイルをダウンロードし、端末やアプリの情報、遅延時間などのパフォーマンス指標といった診断情報を Google に送信することがあります。Google が公開している収集項目に、動画や画像の内容、姿勢座標は含まれていません（<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">ML Kit データ開示</a>）。</li>
+            </ul>
             <p><strong>Chrome 拡張機能「여름이 마우스 커서 &amp; 웹서핑 툴킷」— Google 翻訳 / Free Dictionary API</strong></p>
             <ul>
                 <li>提供会社：Google LLC（translate.googleapis.com）、Free Dictionary API（api.dictionaryapi.dev）</li>
@@ -388,11 +449,22 @@
                 <li>iOS：設定 &gt; プライバシーとセキュリティ &gt; トラッキング</li>
                 <li>Android：設定 &gt; Google &gt; 広告</li>
             </ul>
-            <h2>9. 児童のプライバシー</h2>
+            <h2 id="on-device-ja">9. カメラ・マイク・写真へのアクセスと端末内（オンデバイス）AI 処理</h2>
+            <p>当社の一部のアプリは、端末のカメラ・マイク・写真ライブラリを使用したり、端末内だけで動作する AI 機能を提供したりします。これらの権限は、OS の許可ダイアログでユーザーが同意した場合にのみ、説明した目的に限って使用します。</p>
+            <p><strong>ChallengeMe（ダンス比較アプリ）</strong></p>
+            <ul>
+                <li>カメラ：ユーザーのダンス動画を撮影するために使用します。マイク：動画と一緒に音声を録音するために使用します。写真ライブラリ：ギャラリーにある動画を読み込んだり、共有画面から結果の動画・画像を保存したりするために使用します。</li>
+                <li>「AI 比較」機能の姿勢認識には Google の <strong>ML Kit 姿勢検出（Pose Detection）</strong>を使用し、すべてユーザーの端末内で行われます。Google の公式ドキュメントにも、端末上で全身の姿勢を追跡すると記載されています（<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>）。</li>
+                <li><strong>動画のフレーム、音声、抽出された姿勢座標（関節33か所）が端末の外に送信されることはありません。</strong>当社はサーバーを運営しておらず、AI 推論サーバー、クラウドサービス、第三者の AI サービスにも一切送信しません。動きの一致度スコアもアプリが端末内で計算します。</li>
+                <li>Google ML Kit のポリシーに基づき、姿勢モデルファイルは初回使用時に一度ダウンロードされることがあります。その後の分析はネットワークを使わず端末内で行われます。</li>
+                <li>動画、姿勢データ、スコア、アプリの設定は端末内のアプリ領域にのみ保存され、当社が運営するクラウドバックアップはありません。アプリの「設定 → すべてのデータを削除」でいつでも削除でき、アプリを削除した場合も一緒に削除されます。</li>
+                <li>動画・音声・姿勢データ・スコアが Google AdMob をはじめとする広告パートナーと共有されることはありません。AdMob が受け取るのは第8項に記載された情報のみです。</li>
+            </ul>
+            <h2>10. 児童のプライバシー</h2>
             <p>当社のアプリケーションはすべての年齢層を対象としており、いかなるユーザーからも個人情報を収集しません。アプリ内広告はGoogle AdMobのポリシーに従って表示されます。</p>
-            <h2>10. 個人情報保護責任者</h2>
+            <h2>11. 個人情報保護責任者</h2>
             <p>メール：<a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. デザイン素材の出典</h2>
+            <h2>12. デザイン素材の出典</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -404,7 +476,7 @@
         <!-- Spanish -->
         <div id="lang-es" class="lang-content">
             <h1>Política de Privacidad de la Aplicación</h1>
-            <p class="effective-date">Fecha de vigencia: 18 de marzo de 2026</p>
+            <p class="effective-date">Fecha de vigencia: 7 de diciembre de 2026</p>
             <p>Las aplicaciones de Gonigon cuentan con la siguiente política de privacidad para proteger la información personal y los derechos de los usuarios de acuerdo con las leyes de privacidad aplicables.</p>
             <p>Cualquier cambio en esta política de privacidad se anunciará a través de la aplicación y este sitio web.</p>
             <h2>1. Propósito del Tratamiento de Información Personal</h2>
@@ -437,6 +509,7 @@
             <p>Nuestras aplicaciones son aplicaciones independientes que no utilizan servidores separados.</p>
             <p>Dado que no almacenamos información personal, no hay nada que destruir.</p>
             <p>Sin embargo, los usuarios pueden destruir todos los datos eliminando la aplicación de su dispositivo.</p>
+            <p>Algunas aplicaciones también permiten eliminar los datos guardados directamente desde la propia aplicación (consulte la sección 9).</p>
             <h2>8. Módulos de Terceros</h2>
             <p>Los siguientes módulos de servicios de terceros están integrados:</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -451,6 +524,12 @@
                 <li>Propósito: Informes de errores y análisis de estabilidad</li>
                 <li>Datos proporcionados: Información del dispositivo no identificable personalmente y registros de fallos</li>
             </ul>
+            <p><strong>Google ML Kit Pose Detection (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>Proveedor: Google LLC</li>
+                <li>Finalidad: reconocer la postura del cuerpo (posición de las articulaciones) en los vídeos, dentro del dispositivo (consulte la sección 9)</li>
+                <li>Datos proporcionados: ningún vídeo, imagen, audio ni coordenada de postura. Según la política de Google ML Kit, el SDK puede descargar archivos de modelo y enviar a Google información de diagnóstico, como datos del dispositivo y de la aplicación y métricas de rendimiento como la latencia. Los datos que Google declara recopilar no incluyen el contenido de vídeos o imágenes ni las coordenadas de postura (<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">divulgación de datos de ML Kit</a>).</li>
+            </ul>
             <p><strong>Extensión de Chrome "여름이 마우스 커서 &amp; 웹서핑 툴킷" — Google Translate / Free Dictionary API</strong></p>
             <ul>
                 <li>Proveedor: Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -463,11 +542,22 @@
                 <li>iOS: Ajustes &gt; Privacidad y seguridad &gt; Seguimiento</li>
                 <li>Android: Ajustes &gt; Google &gt; Anuncios</li>
             </ul>
-            <h2>9. Privacidad Infantil</h2>
+            <h2 id="on-device-es">9. Acceso a la Cámara, el Micrófono y las Fotos, y Procesamiento de IA en el Dispositivo</h2>
+            <p>Algunas de nuestras aplicaciones usan la cámara, el micrófono o la fototeca del dispositivo, u ofrecen funciones de IA que se ejecutan solo en el dispositivo. Estos permisos se usan únicamente después de que el usuario los conceda en el aviso de permisos del sistema operativo, y solo para la finalidad indicada.</p>
+            <p><strong>ChallengeMe (aplicación de comparación de baile)</strong></p>
+            <ul>
+                <li>Cámara: para grabar el vídeo de baile del usuario. Micrófono: para grabar el sonido junto con el vídeo. Fototeca: para importar un vídeo existente de la galería o guardar un vídeo o imagen de resultado desde la hoja para compartir.</li>
+                <li>El reconocimiento de postura de la función "Comparación con IA" utiliza <strong>ML Kit Pose Detection</strong> de Google y se realiza íntegramente en el dispositivo del usuario. La documentación oficial de Google indica que realiza el seguimiento de la postura de todo el cuerpo en el dispositivo (<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>).</li>
+                <li><strong>Los fotogramas de vídeo, el audio y las coordenadas de postura extraídas (33 articulaciones) nunca salen del dispositivo.</strong> No operamos ningún servidor y estos datos no se envían a ningún servidor de inferencia de IA, servicio en la nube ni servicio de IA de terceros. La puntuación de similitud también la calcula la propia aplicación en el dispositivo.</li>
+                <li>Según la política de Google ML Kit, el archivo del modelo de postura puede descargarse una vez en el primer uso. Después, el análisis se realiza en el dispositivo sin conexión a la red.</li>
+                <li>Los vídeos, los datos de postura, las puntuaciones y los ajustes se guardan solo en el almacenamiento de la aplicación en el dispositivo, y no operamos ninguna copia de seguridad en la nube. Se pueden eliminar en cualquier momento con "Ajustes → Eliminar todos los datos" en la aplicación, y también se eliminan al desinstalarla.</li>
+                <li>Los vídeos, el audio, los datos de postura y las puntuaciones nunca se comparten con Google AdMob ni con ningún otro socio publicitario. AdMob solo recibe la información descrita en la sección 8.</li>
+            </ul>
+            <h2>10. Privacidad Infantil</h2>
             <p>Nuestras aplicaciones están destinadas a todos los grupos de edad y no recopilan información personal de ningún usuario. Los anuncios en la aplicación se muestran de acuerdo con las políticas de Google AdMob.</p>
-            <h2>10. Responsable de Privacidad</h2>
+            <h2>11. Responsable de Privacidad</h2>
             <p>Correo electrónico: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. Créditos de Recursos de Diseño</h2>
+            <h2>12. Créditos de Recursos de Diseño</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -479,7 +569,7 @@
         <!-- French -->
         <div id="lang-fr" class="lang-content">
             <h1>Politique de Confidentialité de l'Application</h1>
-            <p class="effective-date">Date d'effet : 18 mars 2026</p>
+            <p class="effective-date">Date d'effet : 7 décembre 2026</p>
             <p>Les applications de Gonigon disposent de la politique de confidentialité suivante pour protéger les informations personnelles et les droits des utilisateurs conformément aux lois applicables en matière de confidentialité.</p>
             <p>Toute modification de cette politique de confidentialité sera annoncée via l'application et ce site web.</p>
             <h2>1. Finalité du Traitement des Informations Personnelles</h2>
@@ -512,6 +602,7 @@
             <p>Nos applications sont des applications autonomes qui n'utilisent pas de serveurs séparés.</p>
             <p>Puisque nous ne stockons pas d'informations personnelles, il n'y a rien à détruire.</p>
             <p>Cependant, les utilisateurs peuvent détruire toutes les données en supprimant l'application de leur appareil.</p>
+            <p>Certaines applications permettent aussi de supprimer les données enregistrées directement depuis l'application (voir la section 9).</p>
             <h2>8. Modules Tiers</h2>
             <p>Les modules de services tiers suivants sont intégrés :</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -526,6 +617,12 @@
                 <li>Finalité : Rapports de plantage et analyse de stabilité</li>
                 <li>Données fournies : Informations d'appareil non personnellement identifiables et journaux de plantage</li>
             </ul>
+            <p><strong>Google ML Kit Pose Detection (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>Fournisseur : Google LLC</li>
+                <li>Finalité : reconnaître la posture du corps (position des articulations) dans les vidéos, sur l'appareil (voir la section 9)</li>
+                <li>Données fournies : aucune vidéo, image, aucun son ni aucune coordonnée de posture. Conformément à la politique de Google ML Kit, le SDK peut télécharger des fichiers de modèle et envoyer à Google des informations de diagnostic, comme des informations sur l'appareil et l'application et des mesures de performance telles que la latence. Les données que Google déclare collecter n'incluent ni le contenu des vidéos ou des images ni les coordonnées de posture (<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">divulgation des données ML Kit</a>).</li>
+            </ul>
             <p><strong>Extension Chrome « 여름이 마우스 커서 &amp; 웹서핑 툴킷 » — Google Traduction / Free Dictionary API</strong></p>
             <ul>
                 <li>Fournisseur : Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -538,11 +635,22 @@
                 <li>iOS : Réglages &gt; Confidentialité et sécurité &gt; Suivi</li>
                 <li>Android : Paramètres &gt; Google &gt; Annonces</li>
             </ul>
-            <h2>9. Confidentialité des Enfants</h2>
+            <h2 id="on-device-fr">9. Accès à l'Appareil Photo, au Micro et aux Photos, et Traitement d'IA sur l'Appareil</h2>
+            <p>Certaines de nos applications utilisent l'appareil photo, le micro ou la photothèque de l'appareil, ou proposent des fonctions d'IA qui s'exécutent uniquement sur l'appareil. Ces autorisations ne sont utilisées qu'après l'accord de l'utilisateur via la demande d'autorisation du système d'exploitation, et uniquement pour la finalité indiquée.</p>
+            <p><strong>ChallengeMe (application de comparaison de danse)</strong></p>
+            <ul>
+                <li>Appareil photo : pour filmer la vidéo de danse de l'utilisateur. Micro : pour enregistrer le son avec la vidéo. Photothèque : pour importer une vidéo existante depuis la galerie, ou enregistrer une vidéo ou une image de résultat depuis la feuille de partage.</li>
+                <li>La reconnaissance de posture de la fonction « Comparaison IA » utilise <strong>ML Kit Pose Detection</strong> de Google et s'effectue entièrement sur l'appareil de l'utilisateur. La documentation officielle de Google indique qu'elle suit la posture de tout le corps sur l'appareil (<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>).</li>
+                <li><strong>Les images vidéo, le son et les coordonnées de posture extraites (33 articulations) ne quittent jamais l'appareil.</strong> Nous n'exploitons aucun serveur, et ces données ne sont envoyées à aucun serveur d'inférence IA, service cloud ou service d'IA tiers. Le score de similarité est lui aussi calculé par l'application sur l'appareil.</li>
+                <li>Conformément à la politique de Google ML Kit, le fichier du modèle de posture peut être téléchargé une seule fois lors de la première utilisation. Ensuite, l'analyse s'effectue sur l'appareil sans connexion réseau.</li>
+                <li>Les vidéos, les données de posture, les scores et les réglages sont enregistrés uniquement dans l'espace de stockage de l'application sur l'appareil, et nous n'exploitons aucune sauvegarde cloud. Ils peuvent être supprimés à tout moment via « Réglages → Supprimer toutes les données » dans l'application, et sont également supprimés lors de la désinstallation.</li>
+                <li>Les vidéos, le son, les données de posture et les scores ne sont jamais partagés avec Google AdMob ni avec aucun autre partenaire publicitaire. AdMob ne reçoit que les informations décrites à la section 8.</li>
+            </ul>
+            <h2>10. Confidentialité des Enfants</h2>
             <p>Nos applications sont destinées à tous les groupes d'âge et ne collectent pas d'informations personnelles auprès de quelque utilisateur que ce soit. Les publicités dans l'application sont affichées conformément aux politiques de Google AdMob.</p>
-            <h2>10. Responsable de la Confidentialité</h2>
+            <h2>11. Responsable de la Confidentialité</h2>
             <p>E-mail : <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. Crédits des Ressources de Design</h2>
+            <h2>12. Crédits des Ressources de Design</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -554,7 +662,7 @@
         <!-- German -->
         <div id="lang-de" class="lang-content">
             <h1>Datenschutzrichtlinie der App</h1>
-            <p class="effective-date">Gültig ab: 18. März 2026</p>
+            <p class="effective-date">Gültig ab: 7. Dezember 2026</p>
             <p>Die Anwendungen von Gonigon verfügen über die folgende Datenschutzrichtlinie zum Schutz der persönlichen Daten und Rechte der Nutzer gemäß den geltenden Datenschutzgesetzen.</p>
             <p>Änderungen dieser Datenschutzrichtlinie werden über die App und diese Website bekannt gegeben.</p>
             <h2>1. Zweck der Verarbeitung personenbezogener Daten</h2>
@@ -587,6 +695,7 @@
             <p>Unsere Anwendungen sind eigenständige Anwendungen, die keine separaten Server verwenden.</p>
             <p>Da wir keine personenbezogenen Daten speichern, gibt es nichts zu vernichten.</p>
             <p>Nutzer können jedoch alle Daten vernichten, indem sie die Anwendung von ihrem Gerät löschen.</p>
+            <p>Einige Apps bieten außerdem die Möglichkeit, gespeicherte Daten direkt in der App zu löschen (siehe Abschnitt 9).</p>
             <h2>8. Drittanbieter-Module</h2>
             <p>Folgende Drittanbieter-Dienstmodule sind integriert:</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -601,6 +710,12 @@
                 <li>Zweck: App-Absturzberichte und Stabilitätsanalyse</li>
                 <li>Bereitgestellte Daten: Nicht personenbezogene Geräteinformationen und Absturzprotokolle</li>
             </ul>
+            <p><strong>Google ML Kit Pose Detection (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>Anbieter: Google LLC</li>
+                <li>Zweck: Erkennung der Körperhaltung (Gelenkpositionen) in Videos auf dem Gerät (siehe Abschnitt 9)</li>
+                <li>Bereitgestellte Daten: keine Videos, Bilder, Tonaufnahmen oder Posenkoordinaten. Gemäß der Richtlinie von Google ML Kit kann das SDK Modelldateien herunterladen und Diagnoseinformationen an Google senden, etwa Geräte- und App-Informationen sowie Leistungsmesswerte wie die Latenz. Die von Google als erhoben angegebenen Daten enthalten weder Video- oder Bildinhalte noch Posenkoordinaten (<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">ML Kit Datenoffenlegung</a>).</li>
+            </ul>
             <p><strong>Chrome-Erweiterung „여름이 마우스 커서 &amp; 웹서핑 툴킷“ — Google Übersetzer / Free Dictionary API</strong></p>
             <ul>
                 <li>Anbieter: Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -613,11 +728,22 @@
                 <li>iOS: Einstellungen &gt; Datenschutz &amp; Sicherheit &gt; Tracking</li>
                 <li>Android: Einstellungen &gt; Google &gt; Anzeigen</li>
             </ul>
-            <h2>9. Datenschutz für Kinder</h2>
+            <h2 id="on-device-de">9. Zugriff auf Kamera, Mikrofon und Fotos sowie KI-Verarbeitung auf dem Gerät</h2>
+            <p>Einige unserer Apps nutzen die Kamera, das Mikrofon oder die Fotomediathek des Geräts oder bieten KI-Funktionen, die ausschließlich auf dem Gerät laufen. Diese Berechtigungen werden nur verwendet, nachdem der Nutzer sie über die Berechtigungsabfrage des Betriebssystems erteilt hat, und nur für den angegebenen Zweck.</p>
+            <p><strong>ChallengeMe (Tanzvergleichs-App)</strong></p>
+            <ul>
+                <li>Kamera: zum Aufnehmen des Tanzvideos des Nutzers. Mikrofon: zum Aufnehmen des Tons zusammen mit dem Video. Fotomediathek: zum Importieren eines vorhandenen Videos aus der Galerie oder zum Sichern eines Ergebnisvideos oder -bilds über das Teilen-Menü.</li>
+                <li>Die Posenerkennung der Funktion „KI-Vergleich“ nutzt <strong>ML Kit Pose Detection</strong> von Google und läuft vollständig auf dem Gerät des Nutzers. Laut der offiziellen Dokumentation von Google erfolgt die Ganzkörper-Posenverfolgung auf dem Gerät (<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>).</li>
+                <li><strong>Videobilder, Ton und die ermittelten Posenkoordinaten (33 Gelenke) verlassen niemals das Gerät.</strong> Wir betreiben keinen Server, und diese Daten werden an keinen KI-Inferenzserver, Cloud-Dienst oder KI-Dienst eines Drittanbieters gesendet. Auch die Übereinstimmungspunktzahl berechnet die App selbst auf dem Gerät.</li>
+                <li>Gemäß der Richtlinie von Google ML Kit kann die Posenmodell-Datei bei der ersten Nutzung einmalig heruntergeladen werden. Danach erfolgt die Analyse ohne Netzwerkverbindung auf dem Gerät.</li>
+                <li>Videos, Posendaten, Punktzahlen und App-Einstellungen werden nur im Speicher der App auf dem Gerät abgelegt; wir betreiben keine Cloud-Sicherung. Sie können jederzeit über „Einstellungen → Alle Daten löschen“ in der App gelöscht werden und werden beim Deinstallieren der App ebenfalls entfernt.</li>
+                <li>Videos, Ton, Posendaten und Punktzahlen werden niemals mit Google AdMob oder anderen Werbepartnern geteilt. AdMob erhält nur die in Abschnitt 8 beschriebenen Informationen.</li>
+            </ul>
+            <h2>10. Datenschutz für Kinder</h2>
             <p>Unsere Anwendungen richten sich an alle Altersgruppen und erheben keine personenbezogenen Daten von Nutzern. In-App-Werbung wird gemäß den Richtlinien von Google AdMob angezeigt.</p>
-            <h2>10. Datenschutzbeauftragter</h2>
+            <h2>11. Datenschutzbeauftragter</h2>
             <p>E-Mail: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. Design-Ressourcen</h2>
+            <h2>12. Design-Ressourcen</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -629,7 +755,7 @@
         <!-- Portuguese -->
         <div id="lang-pt" class="lang-content">
             <h1>Política de Privacidade do Aplicativo</h1>
-            <p class="effective-date">Data de vigência: 18 de março de 2026</p>
+            <p class="effective-date">Data de vigência: 7 de dezembro de 2026</p>
             <p>Os aplicativos da Gonigon possuem a seguinte política de privacidade para proteger as informações pessoais e os direitos dos usuários de acordo com as leis de privacidade aplicáveis.</p>
             <p>Quaisquer alterações nesta política de privacidade serão anunciadas através do aplicativo e deste site.</p>
             <h2>1. Finalidade do Tratamento de Informações Pessoais</h2>
@@ -662,6 +788,7 @@
             <p>Nossos aplicativos são aplicativos independentes que não utilizam servidores separados.</p>
             <p>Como não armazenamos informações pessoais, não há nada a destruir.</p>
             <p>No entanto, os usuários podem destruir todos os dados excluindo o aplicativo de seu dispositivo.</p>
+            <p>Alguns aplicativos também permitem excluir os dados armazenados diretamente no próprio aplicativo (veja a seção 9).</p>
             <h2>8. Módulos de Terceiros</h2>
             <p>Os seguintes módulos de serviços de terceiros estão integrados:</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -676,6 +803,12 @@
                 <li>Finalidade: Relatórios de falhas e análise de estabilidade</li>
                 <li>Dados fornecidos: Informações de dispositivo não pessoalmente identificáveis e registros de falhas</li>
             </ul>
+            <p><strong>Google ML Kit Pose Detection (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>Fornecedor: Google LLC</li>
+                <li>Finalidade: reconhecer a postura do corpo (posição das articulações) nos vídeos, no próprio dispositivo (veja a seção 9)</li>
+                <li>Dados fornecidos: nenhum vídeo, imagem, áudio ou coordenada de postura. Conforme a política do Google ML Kit, o SDK pode baixar arquivos de modelo e enviar ao Google informações de diagnóstico, como dados do dispositivo e do aplicativo e métricas de desempenho, como a latência. Os dados que o Google declara coletar não incluem o conteúdo de vídeos ou imagens nem as coordenadas de postura (<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">divulgação de dados do ML Kit</a>).</li>
+            </ul>
             <p><strong>Extensão do Chrome "여름이 마우스 커서 &amp; 웹서핑 툴킷" — Google Tradutor / Free Dictionary API</strong></p>
             <ul>
                 <li>Fornecedor: Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -688,11 +821,22 @@
                 <li>iOS: Ajustes &gt; Privacidade e Segurança &gt; Rastreamento</li>
                 <li>Android: Configurações &gt; Google &gt; Anúncios</li>
             </ul>
-            <h2>9. Privacidade Infantil</h2>
+            <h2 id="on-device-pt">9. Acesso à Câmera, ao Microfone e às Fotos, e Processamento de IA no Dispositivo</h2>
+            <p>Alguns dos nossos aplicativos usam a câmera, o microfone ou a galeria de fotos do dispositivo, ou oferecem recursos de IA que funcionam apenas no dispositivo. Essas permissões só são usadas depois que o usuário as concede no aviso de permissão do sistema operacional, e apenas para a finalidade informada.</p>
+            <p><strong>ChallengeMe (aplicativo de comparação de dança)</strong></p>
+            <ul>
+                <li>Câmera: para gravar o vídeo de dança do usuário. Microfone: para gravar o som junto com o vídeo. Galeria de fotos: para importar um vídeo existente da galeria ou salvar um vídeo ou imagem de resultado pela tela de compartilhamento.</li>
+                <li>O reconhecimento de postura do recurso "Comparação com IA" usa o <strong>ML Kit Pose Detection</strong> do Google e é feito inteiramente no dispositivo do usuário. A documentação oficial do Google informa que ele rastreia a postura do corpo inteiro no dispositivo (<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>).</li>
+                <li><strong>Os quadros de vídeo, o áudio e as coordenadas de postura extraídas (33 articulações) nunca saem do dispositivo.</strong> Não operamos nenhum servidor, e esses dados não são enviados a nenhum servidor de inferência de IA, serviço em nuvem ou serviço de IA de terceiros. A pontuação de semelhança também é calculada pelo próprio aplicativo no dispositivo.</li>
+                <li>Conforme a política do Google ML Kit, o arquivo do modelo de postura pode ser baixado uma única vez no primeiro uso. Depois disso, a análise é feita no dispositivo sem conexão de rede.</li>
+                <li>Vídeos, dados de postura, pontuações e configurações ficam armazenados apenas no espaço do aplicativo no dispositivo, e não operamos nenhum backup em nuvem. Eles podem ser excluídos a qualquer momento em "Configurações → Excluir todos os dados" no aplicativo e também são removidos ao desinstalá-lo.</li>
+                <li>Vídeos, áudio, dados de postura e pontuações nunca são compartilhados com o Google AdMob nem com qualquer outro parceiro de publicidade. O AdMob recebe apenas as informações descritas na seção 8.</li>
+            </ul>
+            <h2>10. Privacidade Infantil</h2>
             <p>Nossos aplicativos são destinados a todos os grupos etários e não coletam informações pessoais de nenhum usuário. Os anúncios no aplicativo são exibidos de acordo com as políticas do Google AdMob.</p>
-            <h2>10. Responsável pela Privacidade</h2>
+            <h2>11. Responsável pela Privacidade</h2>
             <p>E-mail: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. Créditos de Recursos de Design</h2>
+            <h2>12. Créditos de Recursos de Design</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -704,7 +848,7 @@
         <!-- Vietnamese -->
         <div id="lang-vi" class="lang-content">
             <h1>Chính Sách Bảo Mật Ứng Dụng</h1>
-            <p class="effective-date">Ngày hiệu lực: 18 tháng 3 năm 2026</p>
+            <p class="effective-date">Ngày hiệu lực: 7 tháng 12 năm 2026</p>
             <p>Các ứng dụng của Gonigon có chính sách bảo mật sau đây để bảo vệ thông tin cá nhân và quyền lợi của người dùng theo luật bảo mật hiện hành.</p>
             <p>Mọi thay đổi đối với chính sách bảo mật này sẽ được thông báo qua ứng dụng và trang web này.</p>
             <h2>1. Mục Đích Xử Lý Thông Tin Cá Nhân</h2>
@@ -737,6 +881,7 @@
             <p>Ứng dụng của chúng tôi là ứng dụng độc lập không sử dụng máy chủ riêng.</p>
             <p>Vì chúng tôi không lưu trữ thông tin cá nhân nên không có gì để hủy.</p>
             <p>Tuy nhiên, người dùng có thể hủy tất cả dữ liệu bằng cách xóa ứng dụng khỏi thiết bị.</p>
+            <p>Một số ứng dụng còn cho phép xóa dữ liệu đã lưu ngay trong ứng dụng (xem Mục 9).</p>
             <h2>8. Mô-đun Bên Thứ Ba</h2>
             <p>Các mô-đun dịch vụ bên thứ ba sau được tích hợp:</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -751,6 +896,12 @@
                 <li>Mục đích: Báo cáo sự cố ứng dụng và phân tích tính ổn định</li>
                 <li>Dữ liệu cung cấp: Thông tin thiết bị không thể nhận dạng cá nhân và nhật ký sự cố</li>
             </ul>
+            <p><strong>Google ML Kit Pose Detection (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>Nhà cung cấp: Google LLC</li>
+                <li>Mục đích: nhận diện tư thế cơ thể (vị trí các khớp) trong video ngay trên thiết bị (xem Mục 9)</li>
+                <li>Dữ liệu cung cấp: không có video, hình ảnh, âm thanh hay tọa độ tư thế. Theo chính sách của Google ML Kit, SDK có thể tải tệp mô hình và gửi thông tin chẩn đoán cho Google, chẳng hạn thông tin thiết bị, thông tin ứng dụng và chỉ số hiệu năng như độ trễ. Danh sách dữ liệu mà Google công bố thu thập không bao gồm nội dung video, hình ảnh hay tọa độ tư thế (<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">công bố dữ liệu ML Kit</a>).</li>
+            </ul>
             <p><strong>Tiện ích Chrome "여름이 마우스 커서 &amp; 웹서핑 툴킷" — Google Dịch / Free Dictionary API</strong></p>
             <ul>
                 <li>Nhà cung cấp: Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -763,11 +914,22 @@
                 <li>iOS: Cài đặt &gt; Quyền riêng tư &amp; Bảo mật &gt; Theo dõi</li>
                 <li>Android: Cài đặt &gt; Google &gt; Quảng cáo</li>
             </ul>
-            <h2>9. Quyền Riêng Tư của Trẻ Em</h2>
+            <h2 id="on-device-vi">9. Truy Cập Máy Ảnh, Micrô, Ảnh và Xử Lý AI Trên Thiết Bị</h2>
+            <p>Một số ứng dụng của chúng tôi sử dụng máy ảnh, micrô hoặc thư viện ảnh của thiết bị, hoặc cung cấp tính năng AI chỉ chạy trên thiết bị. Các quyền này chỉ được dùng sau khi người dùng đồng ý qua hộp thoại cấp quyền của hệ điều hành và chỉ cho mục đích đã nêu.</p>
+            <p><strong>ChallengeMe (ứng dụng so sánh điệu nhảy)</strong></p>
+            <ul>
+                <li>Máy ảnh: để quay video nhảy của người dùng. Micrô: để ghi âm thanh cùng với video. Thư viện ảnh: để nhập video có sẵn từ thư viện, hoặc lưu video, hình ảnh kết quả từ màn hình chia sẻ.</li>
+                <li>Việc nhận diện tư thế của tính năng "So sánh bằng AI" sử dụng <strong>ML Kit Pose Detection</strong> của Google và diễn ra hoàn toàn trên thiết bị của người dùng. Tài liệu chính thức của Google cũng nêu rõ tính năng này theo dõi tư thế toàn thân ngay trên thiết bị (<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>).</li>
+                <li><strong>Khung hình video, âm thanh và tọa độ tư thế được trích xuất (33 khớp) không bao giờ rời khỏi thiết bị.</strong> Chúng tôi không vận hành máy chủ nào, và các dữ liệu này không được gửi đến bất kỳ máy chủ suy luận AI, dịch vụ đám mây hay dịch vụ AI của bên thứ ba nào. Điểm tương đồng cũng do chính ứng dụng tính trên thiết bị.</li>
+                <li>Theo chính sách của Google ML Kit, tệp mô hình tư thế có thể được tải xuống một lần khi sử dụng lần đầu. Sau đó, việc phân tích diễn ra trên thiết bị mà không cần kết nối mạng.</li>
+                <li>Video, dữ liệu tư thế, điểm số và cài đặt chỉ được lưu trong bộ nhớ của ứng dụng trên thiết bị, và chúng tôi không vận hành bản sao lưu đám mây nào. Người dùng có thể xóa bất cứ lúc nào bằng "Cài đặt → Xóa tất cả dữ liệu" trong ứng dụng; khi gỡ ứng dụng, dữ liệu cũng bị xóa theo.</li>
+                <li>Video, âm thanh, dữ liệu tư thế và điểm số không bao giờ được chia sẻ với Google AdMob hay bất kỳ đối tác quảng cáo nào khác. AdMob chỉ nhận các thông tin được mô tả tại Mục 8.</li>
+            </ul>
+            <h2>10. Quyền Riêng Tư của Trẻ Em</h2>
             <p>Ứng dụng của chúng tôi dành cho mọi lứa tuổi và không thu thập thông tin cá nhân từ bất kỳ người dùng nào. Quảng cáo trong ứng dụng được hiển thị theo chính sách của Google AdMob.</p>
-            <h2>10. Người Phụ Trách Bảo Mật</h2>
+            <h2>11. Người Phụ Trách Bảo Mật</h2>
             <p>Email: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. Nguồn Tài Nguyên Thiết Kế</h2>
+            <h2>12. Nguồn Tài Nguyên Thiết Kế</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -779,7 +941,7 @@
         <!-- Thai -->
         <div id="lang-th" class="lang-content">
             <h1>นโยบายความเป็นส่วนตัวของแอปพลิเคชัน</h1>
-            <p class="effective-date">วันที่มีผลบังคับใช้: 18 มีนาคม 2026</p>
+            <p class="effective-date">วันที่มีผลบังคับใช้: 7 ธันวาคม 2026</p>
             <p>แอปพลิเคชันของ Gonigon มีนโยบายความเป็นส่วนตัวดังต่อไปนี้เพื่อปกป้องข้อมูลส่วนบุคคลและสิทธิ์ของผู้ใช้ตามกฎหมายความเป็นส่วนตัวที่เกี่ยวข้อง</p>
             <p>การเปลี่ยนแปลงใด ๆ ในนโยบายความเป็นส่วนตัวนี้จะประกาศผ่านแอปพลิเคชันและเว็บไซต์นี้</p>
             <h2>1. วัตถุประสงค์ในการประมวลผลข้อมูลส่วนบุคคล</h2>
@@ -812,6 +974,7 @@
             <p>แอปพลิเคชันของเราเป็นแอปพลิเคชันแบบสแตนด์อโลนที่ไม่ใช้เซิร์ฟเวอร์แยกต่างหาก</p>
             <p>เนื่องจากเราไม่จัดเก็บข้อมูลส่วนบุคคล จึงไม่มีสิ่งใดที่ต้องทำลาย</p>
             <p>อย่างไรก็ตาม ผู้ใช้สามารถทำลายข้อมูลทั้งหมดได้โดยการลบแอปพลิเคชันออกจากอุปกรณ์</p>
+            <p>บางแอปยังมีฟังก์ชันให้ลบข้อมูลที่บันทึกไว้ได้โดยตรงภายในแอป (ดูข้อ 9)</p>
             <h2>8. โมดูลบุคคลที่สาม</h2>
             <p>โมดูลบริการบุคคลที่สามต่อไปนี้ถูกรวมเข้า:</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -826,6 +989,12 @@
                 <li>วัตถุประสงค์: การรายงานข้อขัดข้องของแอปและการวิเคราะห์ความเสถียร</li>
                 <li>ข้อมูลที่ให้: ข้อมูลอุปกรณ์ที่ไม่สามารถระบุตัวตนได้และบันทึกข้อขัดข้อง</li>
             </ul>
+            <p><strong>Google ML Kit Pose Detection (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>ผู้ให้บริการ: Google LLC</li>
+                <li>วัตถุประสงค์: ตรวจจับท่าทางของร่างกาย (ตำแหน่งข้อต่อ) ในวิดีโอบนอุปกรณ์ (ดูข้อ 9)</li>
+                <li>ข้อมูลที่ให้: ไม่มีการส่งวิดีโอ รูปภาพ เสียง หรือพิกัดท่าทาง ตามนโยบายของ Google ML Kit นั้น SDK อาจดาวน์โหลดไฟล์โมเดลและส่งข้อมูลการวินิจฉัยไปยัง Google เช่น ข้อมูลอุปกรณ์และแอป รวมถึงตัวชี้วัดประสิทธิภาพอย่างเวลาแฝง รายการข้อมูลที่ Google เปิดเผยว่าเก็บรวบรวมไม่รวมเนื้อหาวิดีโอหรือรูปภาพ และพิกัดท่าทาง (<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">การเปิดเผยข้อมูลของ ML Kit</a>)</li>
+            </ul>
             <p><strong>ส่วนขยาย Chrome "여름이 마우스 커서 &amp; 웹서핑 툴킷" — Google แปลภาษา / Free Dictionary API</strong></p>
             <ul>
                 <li>ผู้ให้บริการ: Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -838,11 +1007,22 @@
                 <li>iOS: ตั้งค่า &gt; ความเป็นส่วนตัวและความปลอดภัย &gt; การติดตาม</li>
                 <li>Android: ตั้งค่า &gt; Google &gt; โฆษณา</li>
             </ul>
-            <h2>9. ความเป็นส่วนตัวของเด็ก</h2>
+            <h2 id="on-device-th">9. การเข้าถึงกล้อง ไมโครโฟน และรูปภาพ และการประมวลผล AI บนอุปกรณ์</h2>
+            <p>แอปบางตัวของเราใช้กล้อง ไมโครโฟน หรือคลังรูปภาพของอุปกรณ์ หรือมีฟีเจอร์ AI ที่ทำงานบนอุปกรณ์เท่านั้น สิทธิ์เหล่านี้จะถูกใช้หลังจากผู้ใช้ให้ความยินยอมผ่านหน้าต่างขออนุญาตของระบบปฏิบัติการแล้วเท่านั้น และใช้เฉพาะตามวัตถุประสงค์ที่แจ้งไว้</p>
+            <p><strong>ChallengeMe (แอปเปรียบเทียบท่าเต้น)</strong></p>
+            <ul>
+                <li>กล้อง: ใช้บันทึกวิดีโอการเต้นของผู้ใช้ ไมโครโฟน: ใช้บันทึกเสียงไปพร้อมกับวิดีโอ คลังรูปภาพ: ใช้นำเข้าวิดีโอที่มีอยู่จากแกลเลอรี หรือบันทึกวิดีโอหรือรูปภาพผลลัพธ์จากหน้าจอแชร์</li>
+                <li>การตรวจจับท่าทางของฟีเจอร์ "เปรียบเทียบด้วย AI" ใช้ <strong>ML Kit Pose Detection</strong> ของ Google และทำงานบนอุปกรณ์ของผู้ใช้ทั้งหมด เอกสารทางการของ Google ระบุว่าฟีเจอร์นี้ติดตามท่าทางทั้งร่างกายบนอุปกรณ์ (<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>)</li>
+                <li><strong>เฟรมวิดีโอ เสียง และพิกัดท่าทางที่ดึงออกมา (ข้อต่อ 33 จุด) จะไม่ถูกส่งออกนอกอุปกรณ์</strong> เราไม่ได้ดำเนินการเซิร์ฟเวอร์ใด ๆ และไม่มีการส่งข้อมูลเหล่านี้ไปยังเซิร์ฟเวอร์ประมวลผล AI บริการคลาวด์ หรือบริการ AI ของบุคคลที่สามใด ๆ คะแนนความใกล้เคียงของท่าเต้นก็คำนวณโดยแอปเองบนอุปกรณ์</li>
+                <li>ตามนโยบายของ Google ML Kit ไฟล์โมเดลท่าทางอาจถูกดาวน์โหลดเพียงครั้งเดียวเมื่อใช้งานครั้งแรก หลังจากนั้นการวิเคราะห์จะทำบนอุปกรณ์โดยไม่ต้องเชื่อมต่อเครือข่าย</li>
+                <li>วิดีโอ ข้อมูลท่าทาง คะแนน และการตั้งค่าแอปจะถูกเก็บไว้ในพื้นที่จัดเก็บของแอปบนอุปกรณ์เท่านั้น และเราไม่มีการสำรองข้อมูลบนคลาวด์ ผู้ใช้สามารถลบได้ทุกเมื่อผ่าน "การตั้งค่า → ลบข้อมูลทั้งหมด" ในแอป และข้อมูลจะถูกลบไปด้วยเมื่อถอนการติดตั้งแอป</li>
+                <li>วิดีโอ เสียง ข้อมูลท่าทาง และคะแนน จะไม่ถูกแชร์กับ Google AdMob หรือพันธมิตรด้านโฆษณารายใดทั้งสิ้น AdMob ได้รับเฉพาะข้อมูลที่ระบุไว้ในข้อ 8 เท่านั้น</li>
+            </ul>
+            <h2>10. ความเป็นส่วนตัวของเด็ก</h2>
             <p>แอปพลิเคชันของเราสำหรับทุกกลุ่มอายุและไม่เก็บรวบรวมข้อมูลส่วนบุคคลจากผู้ใช้คนใด โฆษณาในแอปจะแสดงตามนโยบายของ Google AdMob</p>
-            <h2>10. เจ้าหน้าที่ดูแลความเป็นส่วนตัว</h2>
+            <h2>11. เจ้าหน้าที่ดูแลความเป็นส่วนตัว</h2>
             <p>อีเมล: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. แหล่งที่มาของทรัพยากรการออกแบบ</h2>
+            <h2>12. แหล่งที่มาของทรัพยากรการออกแบบ</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -854,7 +1034,7 @@
         <!-- Indonesian -->
         <div id="lang-id" class="lang-content">
             <h1>Kebijakan Privasi Aplikasi</h1>
-            <p class="effective-date">Tanggal berlaku: 18 Maret 2026</p>
+            <p class="effective-date">Tanggal berlaku: 7 Desember 2026</p>
             <p>Aplikasi Gonigon memiliki kebijakan privasi berikut untuk melindungi informasi pribadi dan hak pengguna sesuai dengan undang-undang privasi yang berlaku.</p>
             <p>Setiap perubahan pada kebijakan privasi ini akan diumumkan melalui aplikasi dan situs web ini.</p>
             <h2>1. Tujuan Pemrosesan Informasi Pribadi</h2>
@@ -887,6 +1067,7 @@
             <p>Aplikasi kami adalah aplikasi mandiri yang tidak menggunakan server terpisah.</p>
             <p>Karena kami tidak menyimpan informasi pribadi, tidak ada yang perlu dimusnahkan.</p>
             <p>Namun, pengguna dapat memusnahkan semua data dengan menghapus aplikasi dari perangkat mereka.</p>
+            <p>Beberapa aplikasi juga menyediakan fitur untuk menghapus data tersimpan langsung di dalam aplikasi (lihat Bagian 9).</p>
             <h2>8. Modul Pihak Ketiga</h2>
             <p>Modul layanan pihak ketiga berikut terintegrasi:</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -901,6 +1082,12 @@
                 <li>Tujuan: Pelaporan kerusakan aplikasi dan analisis stabilitas</li>
                 <li>Data yang disediakan: Informasi perangkat yang tidak dapat diidentifikasi secara pribadi dan log kerusakan</li>
             </ul>
+            <p><strong>Google ML Kit Pose Detection (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>Penyedia: Google LLC</li>
+                <li>Tujuan: mengenali pose tubuh (posisi sendi) dalam video di perangkat (lihat Bagian 9)</li>
+                <li>Data yang diberikan: tidak ada video, gambar, audio, atau koordinat pose. Sesuai kebijakan Google ML Kit, SDK dapat mengunduh file model dan mengirim informasi diagnostik ke Google, seperti informasi perangkat dan aplikasi serta metrik kinerja seperti latensi. Data yang dinyatakan Google dikumpulkan tidak mencakup isi video atau gambar maupun koordinat pose (<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">pengungkapan data ML Kit</a>).</li>
+            </ul>
             <p><strong>Ekstensi Chrome "여름이 마우스 커서 &amp; 웹서핑 툴킷" — Google Terjemahan / Free Dictionary API</strong></p>
             <ul>
                 <li>Penyedia: Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -913,11 +1100,22 @@
                 <li>iOS: Pengaturan &gt; Privasi &amp; Keamanan &gt; Pelacakan</li>
                 <li>Android: Pengaturan &gt; Google &gt; Iklan</li>
             </ul>
-            <h2>9. Privasi Anak</h2>
+            <h2 id="on-device-id">9. Akses Kamera, Mikrofon, Foto, dan Pemrosesan AI di Perangkat</h2>
+            <p>Beberapa aplikasi kami menggunakan kamera, mikrofon, atau galeri foto perangkat, atau menyediakan fitur AI yang hanya berjalan di perangkat. Izin ini hanya digunakan setelah pengguna menyetujuinya melalui dialog izin sistem operasi, dan hanya untuk tujuan yang disebutkan.</p>
+            <p><strong>ChallengeMe (aplikasi perbandingan tari)</strong></p>
+            <ul>
+                <li>Kamera: untuk merekam video tari pengguna. Mikrofon: untuk merekam suara bersama video. Galeri foto: untuk mengimpor video yang sudah ada dari galeri, atau menyimpan video atau gambar hasil dari layar berbagi.</li>
+                <li>Pengenalan pose pada fitur "Perbandingan AI" menggunakan <strong>ML Kit Pose Detection</strong> dari Google dan berjalan sepenuhnya di perangkat pengguna. Dokumentasi resmi Google menyatakan bahwa fitur ini melacak pose seluruh tubuh di perangkat (<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>).</li>
+                <li><strong>Bingkai video, audio, dan koordinat pose yang diekstrak (33 sendi) tidak pernah keluar dari perangkat.</strong> Kami tidak mengoperasikan server apa pun, dan data ini tidak dikirim ke server inferensi AI, layanan cloud, atau layanan AI pihak ketiga mana pun. Skor kemiripan juga dihitung oleh aplikasi itu sendiri di perangkat.</li>
+                <li>Sesuai kebijakan Google ML Kit, file model pose dapat diunduh satu kali saat pertama digunakan. Setelah itu, analisis berjalan di perangkat tanpa koneksi jaringan.</li>
+                <li>Video, data pose, skor, dan pengaturan aplikasi hanya disimpan di penyimpanan aplikasi pada perangkat, dan kami tidak mengoperasikan cadangan cloud. Pengguna dapat menghapusnya kapan saja melalui "Pengaturan → Hapus semua data" di aplikasi, dan data juga terhapus saat aplikasi dihapus.</li>
+                <li>Video, audio, data pose, dan skor tidak pernah dibagikan kepada Google AdMob atau mitra iklan lainnya. AdMob hanya menerima informasi yang dijelaskan di Bagian 8.</li>
+            </ul>
+            <h2>10. Privasi Anak</h2>
             <p>Aplikasi kami ditujukan untuk semua kelompok usia dan tidak mengumpulkan informasi pribadi dari pengguna mana pun. Iklan dalam aplikasi ditampilkan sesuai dengan kebijakan Google AdMob.</p>
-            <h2>10. Penanggung Jawab Privasi</h2>
+            <h2>11. Penanggung Jawab Privasi</h2>
             <p>Email: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. Kredit Sumber Daya Desain</h2>
+            <h2>12. Kredit Sumber Daya Desain</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -929,7 +1127,7 @@
         <!-- Hindi -->
         <div id="lang-hi" class="lang-content">
             <h1>ऐप गोपनीयता नीति</h1>
-            <p class="effective-date">प्रभावी तिथि: 18 मार्च 2026</p>
+            <p class="effective-date">प्रभावी तिथि: 7 दिसंबर 2026</p>
             <p>Gonigon के एप्लिकेशन लागू गोपनीयता कानूनों के अनुसार उपयोगकर्ताओं की व्यक्तिगत जानकारी और अधिकारों की सुरक्षा के लिए निम्नलिखित गोपनीयता नीति रखते हैं।</p>
             <p>इस गोपनीयता नीति में कोई भी परिवर्तन ऐप और इस वेबसाइट के माध्यम से सूचित किया जाएगा।</p>
             <h2>1. व्यक्तिगत जानकारी के प्रसंस्करण का उद्देश्य</h2>
@@ -962,6 +1160,7 @@
             <p>हमारे एप्लिकेशन स्वतंत्र एप्लिकेशन हैं जो अलग सर्वर का उपयोग नहीं करते।</p>
             <p>चूंकि हम व्यक्तिगत जानकारी संग्रहीत नहीं करते, इसलिए नष्ट करने के लिए कुछ नहीं है।</p>
             <p>हालांकि, उपयोगकर्ता अपने डिवाइस से एप्लिकेशन हटाकर सभी डेटा नष्ट कर सकते हैं।</p>
+            <p>कुछ ऐप्स में संग्रहीत डेटा को ऐप के अंदर से ही सीधे हटाने की सुविधा भी है (खंड 9 देखें)।</p>
             <h2>8. तृतीय-पक्ष मॉड्यूल</h2>
             <p>निम्नलिखित तृतीय-पक्ष सेवा मॉड्यूल एकीकृत हैं:</p>
             <p><strong>Google AdMob SDK (iOS, Android)</strong></p>
@@ -976,6 +1175,12 @@
                 <li>उद्देश्य: ऐप क्रैश रिपोर्टिंग और स्थिरता विश्लेषण</li>
                 <li>प्रदान किया गया डेटा: गैर-व्यक्तिगत पहचान योग्य डिवाइस जानकारी और क्रैश लॉग</li>
             </ul>
+            <p><strong>Google ML Kit Pose Detection (iOS, Android) — ChallengeMe</strong></p>
+            <ul>
+                <li>प्रदाता: Google LLC</li>
+                <li>उद्देश्य: डिवाइस पर ही वीडियो में शरीर की मुद्रा (जोड़ों की स्थिति) पहचानना (खंड 9 देखें)</li>
+                <li>प्रदान किया गया डेटा: कोई वीडियो, छवि, ऑडियो या मुद्रा निर्देशांक नहीं। Google ML Kit नीति के अनुसार SDK मॉडल फ़ाइलें डाउनलोड कर सकता है और Google को निदान संबंधी जानकारी भेज सकता है, जैसे डिवाइस और ऐप की जानकारी तथा विलंबता (latency) जैसे प्रदर्शन मेट्रिक्स। Google द्वारा बताई गई एकत्रित जानकारी में वीडियो या छवि की सामग्री और मुद्रा निर्देशांक शामिल नहीं हैं (<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">ML Kit डेटा प्रकटीकरण</a>)।</li>
+            </ul>
             <p><strong>Chrome एक्सटेंशन "여름이 마우스 커서 &amp; 웹서핑 툴킷" — Google अनुवाद / Free Dictionary API</strong></p>
             <ul>
                 <li>प्रदाता: Google LLC (translate.googleapis.com), Free Dictionary API (api.dictionaryapi.dev)</li>
@@ -988,11 +1193,22 @@
                 <li>iOS: सेटिंग्स &gt; गोपनीयता और सुरक्षा &gt; ट्रैकिंग</li>
                 <li>Android: सेटिंग्स &gt; Google &gt; विज्ञापन</li>
             </ul>
-            <h2>9. बच्चों की गोपनीयता</h2>
+            <h2 id="on-device-hi">9. कैमरा, माइक्रोफ़ोन, फ़ोटो एक्सेस और डिवाइस पर AI प्रसंस्करण</h2>
+            <p>हमारे कुछ ऐप्स डिवाइस के कैमरा, माइक्रोफ़ोन या फ़ोटो लाइब्रेरी का उपयोग करते हैं, या ऐसी AI सुविधाएँ देते हैं जो केवल डिवाइस पर चलती हैं। ये अनुमतियाँ तभी उपयोग की जाती हैं जब उपयोगकर्ता ऑपरेटिंग सिस्टम के अनुमति संवाद में सहमति देता है, और केवल बताए गए उद्देश्य के लिए।</p>
+            <p><strong>ChallengeMe (डांस तुलना ऐप)</strong></p>
+            <ul>
+                <li>कैमरा: उपयोगकर्ता का डांस वीडियो रिकॉर्ड करने के लिए। माइक्रोफ़ोन: वीडियो के साथ आवाज़ रिकॉर्ड करने के लिए। फ़ोटो लाइब्रेरी: गैलरी से मौजूदा वीडियो आयात करने, या शेयर स्क्रीन से परिणाम वीडियो या छवि सहेजने के लिए।</li>
+                <li>"AI तुलना" सुविधा में मुद्रा पहचान Google के <strong>ML Kit Pose Detection</strong> से होती है और पूरी तरह उपयोगकर्ता के डिवाइस पर चलती है। Google के आधिकारिक दस्तावेज़ में भी बताया गया है कि यह डिवाइस पर ही पूरे शरीर की मुद्रा ट्रैक करता है (<a href="https://developers.google.com/ml-kit/vision/pose-detection" target="_blank" rel="noopener">developers.google.com/ml-kit/vision/pose-detection</a>)।</li>
+                <li><strong>वीडियो फ़्रेम, ऑडियो और निकाले गए मुद्रा निर्देशांक (33 जोड़) कभी भी डिवाइस से बाहर नहीं जाते।</strong> हम कोई सर्वर संचालित नहीं करते, और यह डेटा किसी भी AI इन्फ़रेंस सर्वर, क्लाउड सेवा या तृतीय-पक्ष AI सेवा को नहीं भेजा जाता। समानता स्कोर भी ऐप स्वयं डिवाइस पर ही गणना करता है।</li>
+                <li>Google ML Kit नीति के अनुसार, मुद्रा मॉडल फ़ाइल पहली बार उपयोग पर एक बार डाउनलोड हो सकती है। उसके बाद विश्लेषण बिना नेटवर्क कनेक्शन के डिवाइस पर ही होता है।</li>
+                <li>वीडियो, मुद्रा डेटा, स्कोर और ऐप सेटिंग्स केवल डिवाइस पर ऐप के संग्रहण में सहेजे जाते हैं, और हम कोई क्लाउड बैकअप संचालित नहीं करते। उपयोगकर्ता ऐप में "सेटिंग्स → सभी डेटा हटाएँ" से इन्हें कभी भी हटा सकते हैं, और ऐप अनइंस्टॉल करने पर भी ये हट जाते हैं।</li>
+                <li>वीडियो, ऑडियो, मुद्रा डेटा और स्कोर कभी भी Google AdMob या किसी अन्य विज्ञापन भागीदार के साथ साझा नहीं किए जाते। AdMob को केवल खंड 8 में बताई गई जानकारी मिलती है।</li>
+            </ul>
+            <h2>10. बच्चों की गोपनीयता</h2>
             <p>हमारे एप्लिकेशन सभी आयु समूहों के लिए हैं और किसी भी उपयोगकर्ता से व्यक्तिगत जानकारी एकत्र नहीं करते। इन-ऐप विज्ञापन Google AdMob नीतियों के अनुसार प्रदर्शित किए जाते हैं।</p>
-            <h2>10. गोपनीयता अधिकारी</h2>
+            <h2>11. गोपनीयता अधिकारी</h2>
             <p>ईमेल: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>11. डिज़ाइन संसाधन क्रेडिट</h2>
+            <h2>12. डिज़ाइन संसाधन क्रेडिट</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -1024,6 +1240,20 @@
             document.getElementById('contact-text').innerHTML =
                 contactTexts[lang] + '<a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a>';
         }
+
+        // #on-device 로 들어오면 브라우저 언어 탭을 열고 그 언어의 9항으로 스크롤한다
+        (function() {
+            if (location.hash.indexOf('#on-device') !== 0) return;
+            var supported = ['ko','en','zh','ja','es','fr','de','pt','vi','th','id','hi'];
+            var lang = location.hash.slice('#on-device-'.length);
+            if (supported.indexOf(lang) < 0) {
+                lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+                if (supported.indexOf(lang) < 0) lang = 'en';
+            }
+            switchLang(lang);
+            var el = document.getElementById(lang === 'en' ? 'on-device' : 'on-device-' + lang);
+            if (el) el.scrollIntoView();
+        })();
     </script>
 </body>
 </html>
