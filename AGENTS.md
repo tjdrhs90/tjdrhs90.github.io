@@ -6,6 +6,7 @@ GitHub Pages 로 나가는 앱 지원·개인정보처리방침 사이트. **공
 - `index.html` — 지원 페이지(스토어의 지원·마케팅 URL)
 - `privacy/index.html` — 공통 개인정보처리방침(스토어의 개인정보처리방침 URL). 다국어. 크롬 확장 '여름이 마우스 커서'의 번역 전송 고지도 8항에 있다(확장 동작이 바뀌면 같이 고친다). 9항(`id="on-device"`, 다른 언어는 `on-device-<언어>`)은 카메라·마이크·사진 접근과 기기 내 AI 처리 — ChallengeMe 의 영상이 기기 밖으로 나가지 않는다는 고지다. 예전에 이 고지가 없어 심사에서 반려됐으므로 빼거나 약하게 고치지 않는다. 앵커 id 도 바꾸지 않는다(옛 전용 주소가 이리로 보낸다)
 - `privacy/challengeme/index.html` — 옛 ChallengeMe 전용 방침 주소. 내용은 공통 방침 9항으로 옮겼고 지금은 짧은 요약 + `/privacy/#on-device` 로 보내는 안내 페이지다. 옛 앱 버전·심사 기록에 박혀 있으니 지우지 않는다
+- `privacy/silent-camera/index.html` — Softsnap(무음 카메라) 전용 방침, 영어·일본어·한국어(일본 개인정보보호법의 제3자·국외 이전 고지 때문에 따로 둔다). 앱 설정의 개인정보처리방침 링크와 스토어 URL 이 이 주소다. 수집 SDK 가 바뀌면 같이 고친다
 - `app-ads.txt` — AdMob 판매자 인증. 지우거나 경로를 바꾸면 광고 수익에 영향이 간다
 - `googlefa95c62fa1b5ab8d.html` — Google Search Console 소유 확인 파일. 지우지 않는다
 
