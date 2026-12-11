@@ -104,11 +104,12 @@
         <!-- Korean -->
         <div id="lang-ko" class="lang-content">
             <h1>앱 개인정보 처리방침</h1>
-            <p class="effective-date">시행일: 2026년 12월 7일</p>
+            <p class="effective-date">시행일: 2026년 12월 12일</p>
             <p>Gonigon의 어플리케이션은 개인정보보호법에 따라 이용자들의 개인정보 보호 및 권익을 보호하고자 다음과 같은 처리방침을 두고 있습니다.</p>
             <p>당사는 개인정보처리방침을 개정하는 경우 앱 화면 및 웹사이트 공지사항을 통하여 공지할 것입니다.</p>
             <h2>1. 개인정보의 처리 목적</h2>
             <p>본 어플리케이션은 개인정보를 수집하지 않는 독립 실행형 어플리케이션으로 별도의 서버를 운영하거나 정보를 수집하지 않습니다.</p>
+            <p>단, 회원 가입과 채팅 기능이 있는 봄비는 10항에 적은 정보를 Google Firebase 서버에 저장하고, AI 분석 기능이 있는 냉장고 털기·멍냥톡은 사용자가 고른 사진·녹음을 분석을 위해 Google Gemini 로 보냅니다(8항).</p>
             <p>당사는 iOS, Android 서비스 기능을 이용하기 위한 기능과 리워드용 광고서비스 등에서 특정 개인과 직접적인 관련이 없는, 개인식별이 불가능한 정보를 수집할 수 있습니다.</p>
             <p>당사에서 개인정보를 별도로 저장하거나 이용하지 않습니다.</p>
             <h2>2. 개인정보 파일 현황</h2>
@@ -124,6 +125,7 @@
             <p>당사는 개인정보를 제3자에게 제공하지 않고 있습니다.</p>
             <h2>5. 개인정보처리 위탁</h2>
             <p>당사는 개인정보를 위탁하고 있지 않습니다.</p>
+            <p>단, 봄비의 계정·대화 정보는 Google LLC(Firebase)가 저장·처리하고(10항), 냉장고 털기·멍냥톡의 AI 분석은 Google LLC(Gemini API)가 처리합니다(8항).</p>
             <h2>6. 정보주체의 권리, 의무 및 그 행사방법</h2>
             <p>이용자는 개인정보주체로서 다음과 같은 권리를 행사할 수 있습니다.</p>
             <ul>
@@ -151,6 +153,20 @@
                 <li>제공 회사: Google LLC</li>
                 <li>이용 목적: 앱 오류 리포팅 및 안정성 분석</li>
                 <li>제공 항목: 개인 식별이 불가능한 형태의 단말기 정보, 충돌 로그</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — 봄비, 캣도그, Trend Chart</strong></p>
+            <ul>
+                <li>제공 회사: Google LLC</li>
+                <li>이용 목적: 앱 기능 사용 통계 분석</li>
+                <li>제공 항목: 앱 인스턴스 ID, 본 화면·사용한 기능과 그 대상(예: 본 동물 공고·트렌드 제목) 같은 이벤트, 단말기 정보. 봄비의 프로필·대화 내용은 보내지 않습니다.</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, 멍냥톡</strong></p>
+            <ul>
+                <li>제공 회사: Google LLC</li>
+                <li>이용 목적: AI 분석 — 냉장고 사진 속 식재료 인식과 레시피 추천(냉장고 털기), 녹음한 반려동물 소리 해석(멍냥톡)</li>
+                <li>제공 항목: 사용자가 분석하려고 찍거나 고른 사진(냉장고 털기) 또는 녹음(멍냥톡)과 분석 요청 문장. 계정·광고식별자는 포함하지 않습니다.</li>
+                <li>전송 경로: 당사의 중계 서버(Cloudflare, Inc. 의 Cloudflare Workers)를 거쳐 Gemini 로 전달되며, 중계 서버는 내용을 저장하지 않습니다. 사용자가 앱에 자신의 Gemini API 키를 넣은 경우에는 Google 로 바로 전송됩니다. Google 에서의 처리는 Gemini API 약관을 따릅니다.</li>
+                <li>분석 결과는 기기 안에만 저장되며 앱을 삭제하면 함께 삭제됩니다.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -205,11 +221,24 @@
                 <li>위치 정보는 기기 안에서만 처리되며 당사나 광고·분석 업체에 전송되거나 저장되지 않습니다.</li>
                 <li>즐겨찾기와 설정은 기기에만 저장되며 앱을 삭제하면 함께 삭제됩니다.</li>
             </ul>
-            <h2>10. 아동 개인정보</h2>
+            <h2 id="bombi-ko">10. 회원 가입·채팅이 있는 앱 — 봄비 (랜덤 쪽지)</h2>
+            <p>봄비는 다른 이용자와 쪽지·대화를 주고받는 서비스라서, 다른 앱과 달리 아래 정보를 Google Firebase(Authentication, Realtime Database)에 저장합니다. 만 19세 이상만 가입할 수 있습니다.</p>
+            <ul>
+                <li>수집 항목: 이메일 주소와 비밀번호(Firebase Authentication 이 관리하며 당사는 비밀번호를 볼 수 없습니다), 닉네임, 성별, 생년월일, 대략적인 위치(정밀 위치 권한 없이 낮은 정확도로 얻은 좌표와 시·구 단위 지역 이름), 가입·최근 활동 시각, 다른 기기 로그인 확인용 세션 ID, 주고받은 쪽지·대화 내용과 시각, 차단 목록, 신고 내용</li>
+                <li>이용 목적: 회원 식별과 로그인, 무작위 상대에게 쪽지 전달과 1:1 대화, 대화 상대에게 닉네임·성별·나이·지역 표시, 신고 처리와 부적절한 이용자 제한</li>
+                <li>공개 범위: 닉네임·성별·나이·지역은 쪽지·대화를 주고받는 상대에게 표시됩니다.</li>
+                <li>처리 위탁 및 국외 이전: Google LLC(Firebase)가 데이터를 미국에 있는 서버에 저장합니다. 앱을 이용할 때 네트워크를 통해 전송되며, 보관 기간은 아래와 같습니다.</li>
+                <li>보관 기간과 삭제: 회원 탈퇴 때까지 보관합니다. 앱의 "내 정보 → 회원 탈퇴"를 누르면 계정, 프로필, 대화 목록, 본인이 참여한 대화방과 메시지가 바로 삭제됩니다. 대화방의 "나가기"로 개별 대화를 언제든 지울 수 있습니다. 신고 기록은 부정 이용 방지를 위해 탈퇴 후에도 보관될 수 있으며, 요청하시면 삭제합니다.</li>
+                <li>삭제 요청: 앱을 삭제했거나 로그인할 수 없으면 가입한 이메일 주소로 <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> 에 계정 삭제를 요청할 수 있습니다. 본인 확인 후 위 정보를 삭제합니다.</li>
+                <li>신고·차단: 대화방에서 상대를 신고(사유와 그 대화의 최근 메시지가 함께 접수됩니다)하거나 차단할 수 있으며, 차단하면 서로 쪽지·메시지를 주고받을 수 없습니다.</li>
+                <li>프로필과 대화 내용은 광고·분석 업체(8항의 AdMob, Firebase Analytics)에 제공하지 않습니다.</li>
+            </ul>
+            <h2>11. 아동 개인정보</h2>
             <p>당사의 어플리케이션은 모든 연령대를 대상으로 하며, 어떠한 사용자로부터도 개인정보를 수집하지 않습니다. 앱 내 광고는 Google AdMob의 정책에 따라 표시됩니다.</p>
-            <h2>11. 개인정보 보호책임자</h2>
+            <p>단, 봄비(10항)는 그 항에 적은 정보를 수집하며 만 19세 이상만 가입할 수 있습니다.</p>
+            <h2>12. 개인정보 보호책임자</h2>
             <p>이메일: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. 디자인 자료 출처</h2>
+            <h2>13. 디자인 자료 출처</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -221,11 +250,12 @@
         <!-- English -->
         <div id="lang-en" class="lang-content active">
             <h1>App Privacy Policy</h1>
-            <p class="effective-date">Effective Date: December 7, 2026</p>
+            <p class="effective-date">Effective Date: December 12, 2026</p>
             <p>Gonigon's applications have the following privacy policy in place to protect the personal information and rights of users in accordance with applicable privacy laws.</p>
             <p>Any changes to this privacy policy will be announced through the app and this website.</p>
             <h2>1. Purpose of Processing Personal Information</h2>
             <p>Our applications are standalone applications that do not collect personal information, operate separate servers, or collect user data.</p>
+            <p>Exceptions: Bombi, which has sign-up and chat features, stores the information described in Section 10 on Google Firebase servers, and the AI analysis features of 냉장고 털기 (fridge photo recipe app) and MeongNyangTalk (pet sound app) send the photo or recording the user chooses to Google Gemini for analysis (Section 8).</p>
             <p>We may collect non-personally identifiable information through iOS and Android service features and reward-based advertising services that cannot be linked to specific individuals.</p>
             <p>We do not separately store or use personal information.</p>
             <h2>2. Personal Information Files</h2>
@@ -241,6 +271,7 @@
             <p>We do not provide personal information to third parties.</p>
             <h2>5. Entrustment of Personal Information Processing</h2>
             <p>We do not entrust the processing of personal information to others.</p>
+            <p>Exceptions: Bombi's account and chat data are stored and processed by Google LLC (Firebase) (Section 10), and the AI analysis in 냉장고 털기 and MeongNyangTalk is processed by Google LLC (Gemini API) (Section 8).</p>
             <h2>6. Rights of Data Subjects</h2>
             <p>Users may exercise the following rights as data subjects:</p>
             <ul>
@@ -268,6 +299,20 @@
                 <li>Provider: Google LLC</li>
                 <li>Purpose: App crash reporting and stability analysis</li>
                 <li>Data provided: Non-personally identifiable device information and crash logs</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — Bombi, CatDog (캣도그), Trend Chart</strong></p>
+            <ul>
+                <li>Provider: Google LLC</li>
+                <li>Purpose: Feature usage analytics</li>
+                <li>Data provided: app instance ID, events such as screens viewed and features used and what they were used on (e.g. an animal listing or trend title viewed), and device information. Bombi profiles and messages are not sent.</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, MeongNyangTalk</strong></p>
+            <ul>
+                <li>Provider: Google LLC</li>
+                <li>Purpose: AI analysis — recognizing ingredients in a refrigerator photo and suggesting recipes (냉장고 털기), and interpreting a recorded pet sound (MeongNyangTalk)</li>
+                <li>Data provided: only the photo (냉장고 털기) or recording (MeongNyangTalk) the user takes or selects for analysis, with the analysis request. No account or advertising identifier is included.</li>
+                <li>How it is sent: through our relay server (Cloudflare Workers by Cloudflare, Inc.), which forwards the request to Gemini and does not store it. If the user enters their own Gemini API key in the app, the request goes directly to Google. Google processes the data under the Gemini API terms.</li>
+                <li>Analysis results are stored only on the device and are deleted when the app is deleted.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -322,11 +367,24 @@
                 <li>Location data is processed only on the device and is not sent to or stored by us or any advertising or analytics provider.</li>
                 <li>Favorites and settings are stored only on the device and are deleted when the app is deleted.</li>
             </ul>
-            <h2>10. Children's Privacy</h2>
+            <h2 id="bombi">10. Apps with Sign-up and Chat — Bombi (random message app)</h2>
+            <p>Bombi lets users exchange messages with other users, so unlike our other apps it stores the following information on Google Firebase (Authentication and Realtime Database). Only users aged 19 or older can sign up.</p>
+            <ul>
+                <li>Information collected: email address and password (managed by Firebase Authentication; we cannot see passwords), nickname, gender, date of birth, approximate location (coordinates obtained at low accuracy without the precise location permission, and a city/district-level area name), sign-up and last-active times, a session ID used to detect sign-in on another device, messages exchanged and their times, block list, and reports</li>
+                <li>Purpose: identifying members and signing in, delivering messages to random users and 1:1 chats, showing nickname, gender, age, and area to chat partners, and handling reports and restricting abusive users</li>
+                <li>Visibility: nickname, gender, age, and area are shown to the users you exchange messages with.</li>
+                <li>Processor and transfer abroad: Google LLC (Firebase) stores the data on servers in the United States. Data is sent over the network while the app is used and kept for the period below.</li>
+                <li>Retention and deletion: kept until the user deletes the account. "My Info → Delete account" in the app immediately deletes the account, profile, chat list, and the chat rooms and messages the user took part in. Individual conversations can be deleted at any time with "Leave" in the chat room. Reports may be kept after account deletion to prevent abuse and are deleted on request.</li>
+                <li>Deletion requests: if you have deleted the app or cannot sign in, email <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> from the address you signed up with to request account deletion. We will delete the information above after verifying your identity.</li>
+                <li>Reporting and blocking: in a chat room you can report the other user (the reason and the recent messages of that conversation are included) or block them. Blocked users can no longer exchange messages with each other.</li>
+                <li>Profiles and messages are not shared with advertising or analytics partners (AdMob and Firebase Analytics in Section 8).</li>
+            </ul>
+            <h2>11. Children's Privacy</h2>
             <p>Our applications are intended for all age groups and do not collect personal information from any user. In-app advertisements are displayed in accordance with Google AdMob policies.</p>
-            <h2>11. Privacy Officer</h2>
+            <p>However, Bombi (Section 10) collects the information described there and is available only to users aged 19 or older.</p>
+            <h2>12. Privacy Officer</h2>
             <p>Email: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. Design Resource Credits</h2>
+            <h2>13. Design Resource Credits</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -338,11 +396,12 @@
         <!-- Chinese -->
         <div id="lang-zh" class="lang-content">
             <h1>应用隐私政策</h1>
-            <p class="effective-date">生效日期：2026年12月7日</p>
+            <p class="effective-date">生效日期：2026年12月12日</p>
             <p>Gonigon的应用程序根据相关隐私法律制定了以下隐私政策，以保护用户的个人信息和权益。</p>
             <p>如本隐私政策有任何变更，将通过应用和本网站进行公告。</p>
             <h2>1. 个人信息的处理目的</h2>
             <p>本应用程序是不收集个人信息的独立运行应用程序，不运营单独的服务器，也不收集用户数据。</p>
+            <p>例外：具有注册和聊天功能的 Bombi（봄비）会将第10条所述信息存储在 Google Firebase 服务器上；具有 AI 分析功能的 냉장고 털기（冰箱照片食谱应用）和 MeongNyangTalk（宠物声音应用）会将用户选择的照片或录音发送给 Google Gemini 进行分析（第8条）。</p>
             <p>我们可能会通过iOS、Android服务功能和奖励广告服务收集无法识别特定个人的非个人身份信息。</p>
             <p>我们不单独存储或使用个人信息。</p>
             <h2>2. 个人信息文件</h2>
@@ -358,6 +417,7 @@
             <p>我们不向第三方提供个人信息。</p>
             <h2>5. 个人信息处理委托</h2>
             <p>我们不委托他人处理个人信息。</p>
+            <p>例外：Bombi 的账户和聊天数据由 Google LLC（Firebase）存储和处理（第10条），냉장고 털기 和 MeongNyangTalk 的 AI 分析由 Google LLC（Gemini API）处理（第8条）。</p>
             <h2>6. 数据主体的权利</h2>
             <p>用户作为数据主体可以行使以下权利：</p>
             <ul>
@@ -385,6 +445,20 @@
                 <li>提供商：Google LLC</li>
                 <li>用途：应用崩溃报告和稳定性分析</li>
                 <li>提供的数据：无法识别个人身份的设备信息和崩溃日志</li>
+            </ul>
+            <p><strong>Firebase Analytics（iOS、Android）— Bombi、CatDog（캣도그）、Trend Chart</strong></p>
+            <ul>
+                <li>提供公司：Google LLC</li>
+                <li>使用目的：功能使用统计分析</li>
+                <li>提供项目：应用实例 ID、所浏览的页面、使用的功能及其对象（例如浏览的动物公告或趋势标题）等事件，以及设备信息。不会发送 Bombi 的个人资料和聊天内容。</li>
+            </ul>
+            <p><strong>Google Gemini API（iOS、Android）— 냉장고 털기、MeongNyangTalk</strong></p>
+            <ul>
+                <li>提供公司：Google LLC</li>
+                <li>使用目的：AI 分析 — 识别冰箱照片中的食材并推荐食谱（냉장고 털기），解读录制的宠物声音（MeongNyangTalk）</li>
+                <li>提供项目：仅限用户为分析而拍摄或选择的照片（냉장고 털기）或录音（MeongNyangTalk）以及分析请求。不包含账户或广告标识符。</li>
+                <li>传输方式：经由我们的中继服务器（Cloudflare, Inc. 的 Cloudflare Workers）转发给 Gemini，中继服务器不存储内容。如果用户在应用中输入了自己的 Gemini API 密钥，则直接发送给 Google。Google 按照 Gemini API 条款处理数据。</li>
+                <li>分析结果仅保存在设备上，删除应用时一并删除。</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -439,11 +513,24 @@
                 <li>位置信息仅在设备上处理，不会发送给我们或任何广告、分析服务商，也不会被存储。</li>
                 <li>收藏和设置仅保存在设备上，删除应用时一并删除。</li>
             </ul>
-            <h2>10. 儿童隐私</h2>
+            <h2 id="bombi-zh">10. 有注册和聊天功能的应用 — Bombi（随机纸条应用）</h2>
+            <p>Bombi 是与其他用户交换纸条和聊天的服务，因此与我们的其他应用不同，会将以下信息存储在 Google Firebase（Authentication、Realtime Database）上。仅限年满19岁的用户注册。</p>
+            <ul>
+                <li>收集项目：电子邮件地址和密码（由 Firebase Authentication 管理，我们无法查看密码）、昵称、性别、出生日期、大致位置（不使用精确位置权限、以低精度获取的坐标及市/区级地区名称）、注册和最近活动时间、用于检测其他设备登录的会话 ID、收发的纸条和聊天内容及时间、屏蔽列表、举报内容</li>
+                <li>使用目的：识别会员和登录、向随机用户发送纸条和1对1聊天、向聊天对象显示昵称・性别・年龄・地区、处理举报并限制不当用户</li>
+                <li>公开范围：昵称、性别、年龄和地区会显示给与您交换纸条或聊天的对象。</li>
+                <li>处理委托及境外转移：Google LLC（Firebase）将数据存储在位于美国的服务器上。使用应用时通过网络传输，保存期限如下。</li>
+                <li>保存期限和删除：保存至注销账户为止。在应用中点击"我的信息 → 注销账户"会立即删除账户、个人资料、聊天列表以及本人参与的聊天室和消息。可随时通过聊天室的"退出"删除单个对话。为防止滥用，举报记录在注销后可能仍会保存，应要求即予删除。</li>
+                <li>删除请求：如果已删除应用或无法登录，可使用注册时的电子邮件地址发送邮件至 <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> 请求删除账户。确认本人身份后，我们将删除上述信息。</li>
+                <li>举报和屏蔽：可在聊天室中举报对方（举报原因和该对话的最近消息会一并提交）或屏蔽对方。屏蔽后双方无法再互发纸条或消息。</li>
+                <li>个人资料和聊天内容不会提供给广告或分析合作方（第8条中的 AdMob、Firebase Analytics）。</li>
+            </ul>
+            <h2>11. 儿童隐私</h2>
             <p>我们的应用程序面向所有年龄段，不收集任何用户的个人信息。应用内广告根据Google AdMob政策显示。</p>
-            <h2>11. 隐私负责人</h2>
+            <p>但 Bombi（第10条）会收集该条所述信息，且仅限年满19岁的用户注册。</p>
+            <h2>12. 隐私负责人</h2>
             <p>电子邮件：<a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. 设计资源来源</h2>
+            <h2>13. 设计资源来源</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -455,11 +542,12 @@
         <!-- Japanese -->
         <div id="lang-ja" class="lang-content">
             <h1>アプリ プライバシーポリシー</h1>
-            <p class="effective-date">施行日：2026年12月7日</p>
+            <p class="effective-date">施行日：2026年12月12日</p>
             <p>Gonigonのアプリケーションは、関連するプライバシー法に基づき、ユーザーの個人情報と権利を保護するため、以下のプライバシーポリシーを定めています。</p>
             <p>本プライバシーポリシーに変更がある場合は、アプリおよび本ウェブサイトを通じてお知らせいたします。</p>
             <h2>1. 個人情報の処理目的</h2>
             <p>本アプリケーションは個人情報を収集しないスタンドアロンアプリケーションであり、別途のサーバーを運営したり、情報を収集したりしません。</p>
+            <p>ただし、会員登録とチャット機能がある Bombi（봄비）は第10項に記載した情報を Google Firebase のサーバーに保存し、AI 分析機能がある 냉장고 털기（冷蔵庫写真レシピアプリ）と MeongNyangTalk（ペットの鳴き声アプリ）は、ユーザーが選んだ写真・録音を分析のため Google Gemini に送信します（第8項）。</p>
             <p>当社は、iOS、Androidサービス機能やリワード広告サービスにおいて、特定の個人と直接関連のない、個人識別が不可能な情報を収集する場合があります。</p>
             <p>当社は個人情報を別途保存または利用しません。</p>
             <h2>2. 個人情報ファイルの現状</h2>
@@ -475,6 +563,7 @@
             <p>当社は個人情報を第三者に提供していません。</p>
             <h2>5. 個人情報処理の委託</h2>
             <p>当社は個人情報の処理を委託していません。</p>
+            <p>ただし、Bombi のアカウント・会話情報は Google LLC（Firebase）が保存・処理し（第10項）、냉장고 털기・MeongNyangTalk の AI 分析は Google LLC（Gemini API）が処理します（第8項）。</p>
             <h2>6. 情報主体の権利</h2>
             <p>ユーザーは情報主体として以下の権利を行使できます。</p>
             <ul>
@@ -502,6 +591,20 @@
                 <li>提供会社：Google LLC</li>
                 <li>利用目的：アプリクラッシュレポートおよび安定性分析</li>
                 <li>提供項目：個人識別が不可能な端末情報、クラッシュログ</li>
+            </ul>
+            <p><strong>Firebase Analytics（iOS、Android）— Bombi、CatDog（캣도그）、Trend Chart</strong></p>
+            <ul>
+                <li>提供会社：Google LLC</li>
+                <li>利用目的：機能利用状況の統計分析</li>
+                <li>提供項目：アプリインスタンス ID、閲覧した画面・使用した機能とその対象（例：閲覧した動物の公告やトレンドのタイトル）などのイベント、端末情報。Bombi のプロフィール・会話内容は送信しません。</li>
+            </ul>
+            <p><strong>Google Gemini API（iOS、Android）— 냉장고 털기、MeongNyangTalk</strong></p>
+            <ul>
+                <li>提供会社：Google LLC</li>
+                <li>利用目的：AI 分析 — 冷蔵庫の写真に写った食材の認識とレシピの提案（냉장고 털기）、録音したペットの鳴き声の解釈（MeongNyangTalk）</li>
+                <li>提供項目：ユーザーが分析のために撮影または選択した写真（냉장고 털기）または録音（MeongNyangTalk）と分析依頼文のみ。アカウントや広告識別子は含みません。</li>
+                <li>送信経路：当社の中継サーバー（Cloudflare, Inc. の Cloudflare Workers）を経由して Gemini に転送され、中継サーバーは内容を保存しません。ユーザーがアプリに自身の Gemini API キーを入力した場合は Google に直接送信されます。Google での処理は Gemini API の規約に従います。</li>
+                <li>分析結果は端末内にのみ保存され、アプリを削除すると一緒に削除されます。</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -556,11 +659,24 @@
                 <li>位置情報は端末内でのみ処理され、当社や広告・分析事業者に送信・保存されることはありません。</li>
                 <li>お気に入りと設定は端末内にのみ保存され、アプリを削除すると一緒に削除されます。</li>
             </ul>
-            <h2>10. 児童のプライバシー</h2>
+            <h2 id="bombi-ja">10. 会員登録・チャットがあるアプリ — Bombi（ランダムメッセージアプリ）</h2>
+            <p>Bombi は他のユーザーとメッセージ・会話をやり取りするサービスのため、当社の他のアプリと異なり、以下の情報を Google Firebase（Authentication、Realtime Database）に保存します。満19歳以上の方のみ登録できます。</p>
+            <ul>
+                <li>収集項目：メールアドレスとパスワード（Firebase Authentication が管理し、当社はパスワードを見ることができません）、ニックネーム、性別、生年月日、おおよその位置（正確な位置の権限を使わず低い精度で取得した座標と市・区単位の地域名）、登録・最終利用日時、他の端末でのログイン確認用セッション ID、やり取りしたメッセージ・会話の内容と日時、ブロックリスト、通報内容</li>
+                <li>利用目的：会員の識別とログイン、ランダムな相手へのメッセージ送信と1対1の会話、会話相手へのニックネーム・性別・年齢・地域の表示、通報の処理と不適切なユーザーの制限</li>
+                <li>公開範囲：ニックネーム・性別・年齢・地域は、メッセージ・会話をやり取りする相手に表示されます。</li>
+                <li>処理の委託および国外移転：Google LLC（Firebase）がデータを米国にあるサーバーに保存します。アプリ利用時にネットワークを通じて送信され、保存期間は以下のとおりです。</li>
+                <li>保存期間と削除：退会するまで保存します。アプリの「マイ情報 → 退会」を押すと、アカウント、プロフィール、会話リスト、本人が参加した会話ルームとメッセージが直ちに削除されます。会話ルームの「退出」で個別の会話をいつでも削除できます。通報記録は不正利用防止のため退会後も保存される場合があり、ご要望があれば削除します。</li>
+                <li>削除依頼：アプリを削除した、またはログインできない場合は、登録したメールアドレスから <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> にアカウント削除を依頼できます。本人確認の上、上記の情報を削除します。</li>
+                <li>通報・ブロック：会話ルームで相手を通報（理由とその会話の最近のメッセージが一緒に送られます）またはブロックできます。ブロックすると互いにメッセージをやり取りできなくなります。</li>
+                <li>プロフィールと会話内容は広告・分析事業者（第8項の AdMob、Firebase Analytics）に提供しません。</li>
+            </ul>
+            <h2>11. 児童のプライバシー</h2>
             <p>当社のアプリケーションはすべての年齢層を対象としており、いかなるユーザーからも個人情報を収集しません。アプリ内広告はGoogle AdMobのポリシーに従って表示されます。</p>
-            <h2>11. 個人情報保護責任者</h2>
+            <p>ただし、Bombi（第10項）は同項に記載した情報を収集し、満19歳以上の方のみ登録できます。</p>
+            <h2>12. 個人情報保護責任者</h2>
             <p>メール：<a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. デザイン素材の出典</h2>
+            <h2>13. デザイン素材の出典</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -572,11 +688,12 @@
         <!-- Spanish -->
         <div id="lang-es" class="lang-content">
             <h1>Política de Privacidad de la Aplicación</h1>
-            <p class="effective-date">Fecha de vigencia: 7 de diciembre de 2026</p>
+            <p class="effective-date">Fecha de vigencia: 12 de diciembre de 2026</p>
             <p>Las aplicaciones de Gonigon cuentan con la siguiente política de privacidad para proteger la información personal y los derechos de los usuarios de acuerdo con las leyes de privacidad aplicables.</p>
             <p>Cualquier cambio en esta política de privacidad se anunciará a través de la aplicación y este sitio web.</p>
             <h2>1. Propósito del Tratamiento de Información Personal</h2>
             <p>Nuestras aplicaciones son aplicaciones independientes que no recopilan información personal, no operan servidores separados ni recopilan datos de usuarios.</p>
+            <p>Excepciones: Bombi, que tiene registro y chat, guarda la información descrita en la Sección 10 en servidores de Google Firebase, y las funciones de análisis con IA de 냉장고 털기 (app de recetas con foto de la nevera) y MeongNyangTalk (app de sonidos de mascotas) envían a Google Gemini la foto o grabación que el usuario elige para analizarla (Sección 8).</p>
             <p>Podemos recopilar información no identificable personalmente a través de las funciones de servicio de iOS y Android y servicios de publicidad basados en recompensas que no pueden vincularse a individuos específicos.</p>
             <p>No almacenamos ni utilizamos información personal por separado.</p>
             <h2>2. Archivos de Información Personal</h2>
@@ -592,6 +709,7 @@
             <p>No proporcionamos información personal a terceros.</p>
             <h2>5. Delegación del Tratamiento de Información Personal</h2>
             <p>No delegamos el tratamiento de información personal a otros.</p>
+            <p>Excepciones: los datos de cuenta y chat de Bombi los almacena y trata Google LLC (Firebase) (Sección 10), y el análisis con IA de 냉장고 털기 y MeongNyangTalk lo trata Google LLC (Gemini API) (Sección 8).</p>
             <h2>6. Derechos de los Titulares de Datos</h2>
             <p>Los usuarios pueden ejercer los siguientes derechos como titulares de datos:</p>
             <ul>
@@ -619,6 +737,20 @@
                 <li>Proveedor: Google LLC</li>
                 <li>Propósito: Informes de errores y análisis de estabilidad</li>
                 <li>Datos proporcionados: Información del dispositivo no identificable personalmente y registros de fallos</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — Bombi, CatDog (캣도그), Trend Chart</strong></p>
+            <ul>
+                <li>Proveedor: Google LLC</li>
+                <li>Finalidad: estadísticas de uso de funciones</li>
+                <li>Datos proporcionados: ID de instancia de la app, eventos como pantallas vistas y funciones usadas y sobre qué (p. ej., el anuncio de un animal o el título de una tendencia), e información del dispositivo. No se envían perfiles ni mensajes de Bombi.</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, MeongNyangTalk</strong></p>
+            <ul>
+                <li>Proveedor: Google LLC</li>
+                <li>Finalidad: análisis con IA — reconocer los ingredientes de una foto de la nevera y sugerir recetas (냉장고 털기), e interpretar un sonido de mascota grabado (MeongNyangTalk)</li>
+                <li>Datos proporcionados: solo la foto (냉장고 털기) o la grabación (MeongNyangTalk) que el usuario toma o elige para analizar, junto con la solicitud de análisis. No se incluye ninguna cuenta ni identificador publicitario.</li>
+                <li>Forma de envío: a través de nuestro servidor intermediario (Cloudflare Workers de Cloudflare, Inc.), que reenvía la solicitud a Gemini y no la almacena. Si el usuario introduce su propia clave de API de Gemini en la app, la solicitud va directamente a Google. Google trata los datos según los términos de la API de Gemini.</li>
+                <li>Los resultados se guardan solo en el dispositivo y se eliminan al borrar la app.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -673,11 +805,24 @@
                 <li>La ubicación se procesa solo en el dispositivo y no se envía ni se almacena por nosotros ni por ningún proveedor de publicidad o análisis.</li>
                 <li>Los favoritos y ajustes se guardan solo en el dispositivo y se eliminan al eliminar la app.</li>
             </ul>
-            <h2>10. Privacidad Infantil</h2>
+            <h2 id="bombi-es">10. Apps con registro y chat — Bombi (app de mensajes aleatorios)</h2>
+            <p>Bombi permite intercambiar mensajes con otros usuarios, por lo que, a diferencia de nuestras otras apps, guarda la siguiente información en Google Firebase (Authentication y Realtime Database). Solo pueden registrarse mayores de 19 años.</p>
+            <ul>
+                <li>Información recopilada: correo electrónico y contraseña (gestionada por Firebase Authentication; no podemos ver las contraseñas), apodo, género, fecha de nacimiento, ubicación aproximada (coordenadas obtenidas con baja precisión sin el permiso de ubicación precisa y el nombre de la zona a nivel de ciudad o distrito), fechas de registro y de última actividad, un ID de sesión para detectar el inicio de sesión en otro dispositivo, los mensajes intercambiados y sus horas, la lista de bloqueados y las denuncias</li>
+                <li>Finalidad: identificar a los miembros e iniciar sesión, entregar mensajes a usuarios aleatorios y chats 1:1, mostrar apodo, género, edad y zona a los interlocutores, y gestionar denuncias y restringir a usuarios abusivos</li>
+                <li>Visibilidad: el apodo, el género, la edad y la zona se muestran a los usuarios con los que intercambias mensajes.</li>
+                <li>Encargado y transferencia internacional: Google LLC (Firebase) almacena los datos en servidores de Estados Unidos. Los datos se envían por la red mientras se usa la app y se conservan durante el período indicado abajo.</li>
+                <li>Conservación y eliminación: se conservan hasta que el usuario elimina su cuenta. "Mi información → Eliminar cuenta" en la app borra de inmediato la cuenta, el perfil, la lista de chats y las salas y mensajes en los que participó el usuario. Cada conversación puede borrarse en cualquier momento con "Salir" en la sala de chat. Las denuncias pueden conservarse tras eliminar la cuenta para prevenir abusos y se eliminan a petición.</li>
+                <li>Solicitudes de eliminación: si has borrado la app o no puedes iniciar sesión, escribe a <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> desde el correo con el que te registraste para solicitar la eliminación de la cuenta. Eliminaremos la información anterior tras verificar tu identidad.</li>
+                <li>Denunciar y bloquear: en una sala de chat puedes denunciar al otro usuario (se incluyen el motivo y los mensajes recientes de esa conversación) o bloquearlo. Los usuarios bloqueados ya no pueden intercambiar mensajes entre sí.</li>
+                <li>Los perfiles y mensajes no se comparten con socios de publicidad o analítica (AdMob y Firebase Analytics de la Sección 8).</li>
+            </ul>
+            <h2>11. Privacidad Infantil</h2>
             <p>Nuestras aplicaciones están destinadas a todos los grupos de edad y no recopilan información personal de ningún usuario. Los anuncios en la aplicación se muestran de acuerdo con las políticas de Google AdMob.</p>
-            <h2>11. Responsable de Privacidad</h2>
+            <p>No obstante, Bombi (Sección 10) recopila la información allí descrita y solo está disponible para mayores de 19 años.</p>
+            <h2>12. Responsable de Privacidad</h2>
             <p>Correo electrónico: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. Créditos de Recursos de Diseño</h2>
+            <h2>13. Créditos de Recursos de Diseño</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -689,11 +834,12 @@
         <!-- French -->
         <div id="lang-fr" class="lang-content">
             <h1>Politique de Confidentialité de l'Application</h1>
-            <p class="effective-date">Date d'effet : 7 décembre 2026</p>
+            <p class="effective-date">Date d'effet : 12 décembre 2026</p>
             <p>Les applications de Gonigon disposent de la politique de confidentialité suivante pour protéger les informations personnelles et les droits des utilisateurs conformément aux lois applicables en matière de confidentialité.</p>
             <p>Toute modification de cette politique de confidentialité sera annoncée via l'application et ce site web.</p>
             <h2>1. Finalité du Traitement des Informations Personnelles</h2>
             <p>Nos applications sont des applications autonomes qui ne collectent pas d'informations personnelles, n'exploitent pas de serveurs séparés et ne collectent pas de données utilisateur.</p>
+            <p>Exceptions : Bombi, qui propose une inscription et un chat, enregistre les informations décrites à la section 10 sur les serveurs de Google Firebase, et les fonctions d'analyse par IA de 냉장고 털기 (app de recettes à partir d'une photo du frigo) et de MeongNyangTalk (app de sons d'animaux) envoient à Google Gemini la photo ou l'enregistrement choisi par l'utilisateur pour l'analyser (section 8).</p>
             <p>Nous pouvons collecter des informations non personnellement identifiables via les fonctionnalités de service iOS et Android et les services publicitaires basés sur les récompenses qui ne peuvent pas être liées à des individus spécifiques.</p>
             <p>Nous ne stockons ni n'utilisons séparément d'informations personnelles.</p>
             <h2>2. Fichiers d'Informations Personnelles</h2>
@@ -709,6 +855,7 @@
             <p>Nous ne fournissons pas d'informations personnelles à des tiers.</p>
             <h2>5. Délégation du Traitement des Informations Personnelles</h2>
             <p>Nous ne déléguons pas le traitement des informations personnelles à d'autres.</p>
+            <p>Exceptions : les données de compte et de chat de Bombi sont stockées et traitées par Google LLC (Firebase) (section 10), et l'analyse par IA de 냉장고 털기 et MeongNyangTalk est traitée par Google LLC (API Gemini) (section 8).</p>
             <h2>6. Droits des Personnes Concernées</h2>
             <p>Les utilisateurs peuvent exercer les droits suivants en tant que personnes concernées :</p>
             <ul>
@@ -736,6 +883,20 @@
                 <li>Fournisseur : Google LLC</li>
                 <li>Finalité : Rapports de plantage et analyse de stabilité</li>
                 <li>Données fournies : Informations d'appareil non personnellement identifiables et journaux de plantage</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — Bombi, CatDog (캣도그), Trend Chart</strong></p>
+            <ul>
+                <li>Fournisseur : Google LLC</li>
+                <li>Finalité : statistiques d'utilisation des fonctions</li>
+                <li>Données fournies : identifiant d'instance de l'app, événements tels que les écrans consultés et les fonctions utilisées et leur objet (p. ex. l'annonce d'un animal ou le titre d'une tendance consultés), et informations sur l'appareil. Les profils et messages de Bombi ne sont pas envoyés.</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, MeongNyangTalk</strong></p>
+            <ul>
+                <li>Fournisseur : Google LLC</li>
+                <li>Finalité : analyse par IA — reconnaître les ingrédients sur une photo du frigo et proposer des recettes (냉장고 털기), et interpréter un son d'animal enregistré (MeongNyangTalk)</li>
+                <li>Données fournies : uniquement la photo (냉장고 털기) ou l'enregistrement (MeongNyangTalk) que l'utilisateur prend ou choisit pour l'analyse, avec la demande d'analyse. Aucun compte ni identifiant publicitaire n'est inclus.</li>
+                <li>Mode d'envoi : via notre serveur relais (Cloudflare Workers de Cloudflare, Inc.), qui transmet la demande à Gemini sans la stocker. Si l'utilisateur saisit sa propre clé API Gemini dans l'app, la demande est envoyée directement à Google. Google traite les données selon les conditions de l'API Gemini.</li>
+                <li>Les résultats sont enregistrés uniquement sur l'appareil et supprimés avec l'app.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -790,11 +951,24 @@
                 <li>La localisation est traitée uniquement sur l’appareil et n’est ni envoyée ni conservée par nous ou par un prestataire de publicité ou d’analyse.</li>
                 <li>Les favoris et réglages sont stockés uniquement sur l’appareil et supprimés avec l’app.</li>
             </ul>
-            <h2>10. Confidentialité des Enfants</h2>
+            <h2 id="bombi-fr">10. Apps avec inscription et chat — Bombi (app de messages aléatoires)</h2>
+            <p>Bombi permet d'échanger des messages avec d'autres utilisateurs ; contrairement à nos autres apps, il enregistre donc les informations suivantes sur Google Firebase (Authentication et Realtime Database). Seules les personnes de 19 ans ou plus peuvent s'inscrire.</p>
+            <ul>
+                <li>Informations collectées : adresse e-mail et mot de passe (gérés par Firebase Authentication ; nous ne pouvons pas voir les mots de passe), pseudo, genre, date de naissance, position approximative (coordonnées obtenues avec une faible précision sans l'autorisation de localisation précise, et nom de zone au niveau de la ville ou du quartier), dates d'inscription et de dernière activité, un identifiant de session servant à détecter une connexion sur un autre appareil, les messages échangés et leurs horaires, la liste de blocage et les signalements</li>
+                <li>Finalité : identifier les membres et les connecter, transmettre des messages à des utilisateurs aléatoires et permettre les discussions privées, afficher le pseudo, le genre, l'âge et la zone aux interlocuteurs, traiter les signalements et restreindre les utilisateurs abusifs</li>
+                <li>Visibilité : le pseudo, le genre, l'âge et la zone sont affichés aux utilisateurs avec qui vous échangez des messages.</li>
+                <li>Sous-traitant et transfert hors du pays : Google LLC (Firebase) stocke les données sur des serveurs situés aux États-Unis. Les données sont transmises par le réseau pendant l'utilisation de l'app et conservées pendant la durée indiquée ci-dessous.</li>
+                <li>Conservation et suppression : jusqu'à la suppression du compte par l'utilisateur. « Mes infos → Supprimer le compte » dans l'app supprime immédiatement le compte, le profil, la liste des discussions ainsi que les salons et messages auxquels l'utilisateur a participé. Chaque discussion peut être supprimée à tout moment avec « Quitter » dans le salon. Les signalements peuvent être conservés après la suppression du compte pour prévenir les abus et sont supprimés sur demande.</li>
+                <li>Demandes de suppression : si vous avez supprimé l'app ou ne pouvez plus vous connecter, écrivez à <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> depuis l'adresse utilisée à l'inscription pour demander la suppression du compte. Nous supprimerons les informations ci-dessus après vérification de votre identité.</li>
+                <li>Signaler et bloquer : dans un salon, vous pouvez signaler l'autre utilisateur (le motif et les messages récents de cette discussion sont joints) ou le bloquer. Les utilisateurs bloqués ne peuvent plus échanger de messages entre eux.</li>
+                <li>Les profils et messages ne sont pas partagés avec les partenaires publicitaires ou d'analyse (AdMob et Firebase Analytics de la section 8).</li>
+            </ul>
+            <h2>11. Confidentialité des Enfants</h2>
             <p>Nos applications sont destinées à tous les groupes d'âge et ne collectent pas d'informations personnelles auprès de quelque utilisateur que ce soit. Les publicités dans l'application sont affichées conformément aux politiques de Google AdMob.</p>
-            <h2>11. Responsable de la Confidentialité</h2>
+            <p>Toutefois, Bombi (section 10) collecte les informations qui y sont décrites et n'est accessible qu'aux personnes de 19 ans ou plus.</p>
+            <h2>12. Responsable de la Confidentialité</h2>
             <p>E-mail : <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. Crédits des Ressources de Design</h2>
+            <h2>13. Crédits des Ressources de Design</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -806,11 +980,12 @@
         <!-- German -->
         <div id="lang-de" class="lang-content">
             <h1>Datenschutzrichtlinie der App</h1>
-            <p class="effective-date">Gültig ab: 7. Dezember 2026</p>
+            <p class="effective-date">Gültig ab: 12. Dezember 2026</p>
             <p>Die Anwendungen von Gonigon verfügen über die folgende Datenschutzrichtlinie zum Schutz der persönlichen Daten und Rechte der Nutzer gemäß den geltenden Datenschutzgesetzen.</p>
             <p>Änderungen dieser Datenschutzrichtlinie werden über die App und diese Website bekannt gegeben.</p>
             <h2>1. Zweck der Verarbeitung personenbezogener Daten</h2>
             <p>Unsere Anwendungen sind eigenständige Anwendungen, die keine personenbezogenen Daten erheben, keine separaten Server betreiben und keine Nutzerdaten sammeln.</p>
+            <p>Ausnahmen: Bombi, das Registrierung und Chat bietet, speichert die in Abschnitt 10 beschriebenen Informationen auf Servern von Google Firebase, und die KI-Analysefunktionen von 냉장고 털기 (Rezept-App mit Kühlschrankfoto) und MeongNyangTalk (Tierlaute-App) senden das vom Nutzer gewählte Foto bzw. die Aufnahme zur Analyse an Google Gemini (Abschnitt 8).</p>
             <p>Wir können nicht personenbezogene Informationen über iOS- und Android-Dienstfunktionen und belohnungsbasierte Werbedienste erheben, die nicht mit bestimmten Personen in Verbindung gebracht werden können.</p>
             <p>Wir speichern oder verwenden keine personenbezogenen Daten separat.</p>
             <h2>2. Dateien personenbezogener Daten</h2>
@@ -826,6 +1001,7 @@
             <p>Wir geben keine personenbezogenen Daten an Dritte weiter.</p>
             <h2>5. Beauftragung der Verarbeitung personenbezogener Daten</h2>
             <p>Wir beauftragen keine Dritten mit der Verarbeitung personenbezogener Daten.</p>
+            <p>Ausnahmen: Konto- und Chatdaten von Bombi werden von Google LLC (Firebase) gespeichert und verarbeitet (Abschnitt 10), und die KI-Analyse in 냉장고 털기 und MeongNyangTalk wird von Google LLC (Gemini API) verarbeitet (Abschnitt 8).</p>
             <h2>6. Rechte der Betroffenen</h2>
             <p>Nutzer können als Betroffene folgende Rechte ausüben:</p>
             <ul>
@@ -853,6 +1029,20 @@
                 <li>Anbieter: Google LLC</li>
                 <li>Zweck: App-Absturzberichte und Stabilitätsanalyse</li>
                 <li>Bereitgestellte Daten: Nicht personenbezogene Geräteinformationen und Absturzprotokolle</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — Bombi, CatDog (캣도그), Trend Chart</strong></p>
+            <ul>
+                <li>Anbieter: Google LLC</li>
+                <li>Zweck: Statistik zur Nutzung der Funktionen</li>
+                <li>Übermittelte Daten: App-Instanz-ID, Ereignisse wie aufgerufene Bildschirme und genutzte Funktionen samt Gegenstand (z. B. angesehene Tieranzeige oder Trendtitel) sowie Geräteinformationen. Profile und Nachrichten von Bombi werden nicht gesendet.</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, MeongNyangTalk</strong></p>
+            <ul>
+                <li>Anbieter: Google LLC</li>
+                <li>Zweck: KI-Analyse — Zutaten auf einem Kühlschrankfoto erkennen und Rezepte vorschlagen (냉장고 털기) sowie aufgenommene Tierlaute deuten (MeongNyangTalk)</li>
+                <li>Übermittelte Daten: nur das Foto (냉장고 털기) bzw. die Aufnahme (MeongNyangTalk), die der Nutzer zur Analyse aufnimmt oder auswählt, zusammen mit der Analyseanfrage. Konto- oder Werbekennungen sind nicht enthalten.</li>
+                <li>Übertragungsweg: über unseren Relay-Server (Cloudflare Workers der Cloudflare, Inc.), der die Anfrage an Gemini weiterleitet und nicht speichert. Gibt der Nutzer in der App einen eigenen Gemini-API-Schlüssel ein, geht die Anfrage direkt an Google. Google verarbeitet die Daten gemäß den Gemini-API-Bedingungen.</li>
+                <li>Analyseergebnisse werden nur auf dem Gerät gespeichert und mit der App gelöscht.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -907,11 +1097,24 @@
                 <li>Standortdaten werden nur auf dem Gerät verarbeitet und weder an uns noch an Werbe- oder Analyseanbieter gesendet oder dort gespeichert.</li>
                 <li>Favoriten und Einstellungen werden nur auf dem Gerät gespeichert und beim Löschen der App entfernt.</li>
             </ul>
-            <h2>10. Datenschutz für Kinder</h2>
+            <h2 id="bombi-de">10. Apps mit Registrierung und Chat — Bombi (Zufallsnachrichten-App)</h2>
+            <p>Bombi ermöglicht den Austausch von Nachrichten mit anderen Nutzern und speichert deshalb – anders als unsere übrigen Apps – die folgenden Informationen bei Google Firebase (Authentication und Realtime Database). Registrieren können sich nur Personen ab 19 Jahren.</p>
+            <ul>
+                <li>Erhobene Daten: E-Mail-Adresse und Passwort (verwaltet von Firebase Authentication; wir können Passwörter nicht einsehen), Spitzname, Geschlecht, Geburtsdatum, ungefährer Standort (mit geringer Genauigkeit ohne Berechtigung für den genauen Standort ermittelte Koordinaten und ein Gebietsname auf Stadt-/Bezirksebene), Registrierungs- und letzte Aktivitätszeit, eine Sitzungs-ID zur Erkennung einer Anmeldung auf einem anderen Gerät, ausgetauschte Nachrichten mit Zeitpunkt, Sperrliste und Meldungen</li>
+                <li>Zweck: Identifizierung und Anmeldung der Mitglieder, Zustellung von Nachrichten an zufällige Nutzer und 1:1-Chats, Anzeige von Spitzname, Geschlecht, Alter und Gebiet für Chatpartner, Bearbeitung von Meldungen und Einschränkung missbräuchlicher Nutzer</li>
+                <li>Sichtbarkeit: Spitzname, Geschlecht, Alter und Gebiet werden den Nutzern angezeigt, mit denen Sie Nachrichten austauschen.</li>
+                <li>Auftragsverarbeiter und Übermittlung ins Ausland: Google LLC (Firebase) speichert die Daten auf Servern in den USA. Die Daten werden während der Nutzung der App über das Netzwerk übertragen und für den unten genannten Zeitraum gespeichert.</li>
+                <li>Speicherdauer und Löschung: bis der Nutzer sein Konto löscht. „Meine Infos → Konto löschen“ in der App löscht sofort Konto, Profil, Chatliste sowie die Chaträume und Nachrichten, an denen der Nutzer beteiligt war. Einzelne Unterhaltungen lassen sich jederzeit mit „Verlassen“ im Chatraum löschen. Meldungen können nach der Kontolöschung zur Missbrauchsverhinderung aufbewahrt werden und werden auf Anfrage gelöscht.</li>
+                <li>Löschanfragen: Wenn Sie die App gelöscht haben oder sich nicht anmelden können, schreiben Sie von der bei der Registrierung verwendeten Adresse an <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a>, um die Löschung des Kontos zu beantragen. Nach Prüfung Ihrer Identität löschen wir die oben genannten Daten.</li>
+                <li>Melden und Blockieren: Im Chatraum können Sie den anderen Nutzer melden (Grund und die letzten Nachrichten dieser Unterhaltung werden mitgesendet) oder blockieren. Blockierte Nutzer können keine Nachrichten mehr miteinander austauschen.</li>
+                <li>Profile und Nachrichten werden nicht an Werbe- oder Analysepartner (AdMob und Firebase Analytics aus Abschnitt 8) weitergegeben.</li>
+            </ul>
+            <h2>11. Datenschutz für Kinder</h2>
             <p>Unsere Anwendungen richten sich an alle Altersgruppen und erheben keine personenbezogenen Daten von Nutzern. In-App-Werbung wird gemäß den Richtlinien von Google AdMob angezeigt.</p>
-            <h2>11. Datenschutzbeauftragter</h2>
+            <p>Bombi (Abschnitt 10) erhebt jedoch die dort beschriebenen Daten und steht nur Personen ab 19 Jahren offen.</p>
+            <h2>12. Datenschutzbeauftragter</h2>
             <p>E-Mail: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. Design-Ressourcen</h2>
+            <h2>13. Design-Ressourcen</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -923,11 +1126,12 @@
         <!-- Portuguese -->
         <div id="lang-pt" class="lang-content">
             <h1>Política de Privacidade do Aplicativo</h1>
-            <p class="effective-date">Data de vigência: 7 de dezembro de 2026</p>
+            <p class="effective-date">Data de vigência: 12 de dezembro de 2026</p>
             <p>Os aplicativos da Gonigon possuem a seguinte política de privacidade para proteger as informações pessoais e os direitos dos usuários de acordo com as leis de privacidade aplicáveis.</p>
             <p>Quaisquer alterações nesta política de privacidade serão anunciadas através do aplicativo e deste site.</p>
             <h2>1. Finalidade do Tratamento de Informações Pessoais</h2>
             <p>Nossos aplicativos são aplicativos independentes que não coletam informações pessoais, não operam servidores separados e não coletam dados de usuários.</p>
+            <p>Exceções: o Bombi, que tem cadastro e chat, armazena as informações descritas na Seção 10 em servidores do Google Firebase, e os recursos de análise por IA do 냉장고 털기 (app de receitas com foto da geladeira) e do MeongNyangTalk (app de sons de pets) enviam ao Google Gemini a foto ou gravação escolhida pelo usuário para análise (Seção 8).</p>
             <p>Podemos coletar informações não pessoalmente identificáveis através das funcionalidades de serviço do iOS e Android e serviços de publicidade baseados em recompensas que não podem ser vinculadas a indivíduos específicos.</p>
             <p>Não armazenamos nem utilizamos informações pessoais separadamente.</p>
             <h2>2. Arquivos de Informações Pessoais</h2>
@@ -943,6 +1147,7 @@
             <p>Não fornecemos informações pessoais a terceiros.</p>
             <h2>5. Delegação do Tratamento de Informações Pessoais</h2>
             <p>Não delegamos o tratamento de informações pessoais a outros.</p>
+            <p>Exceções: os dados de conta e chat do Bombi são armazenados e tratados pela Google LLC (Firebase) (Seção 10), e a análise por IA do 냉장고 털기 e do MeongNyangTalk é tratada pela Google LLC (Gemini API) (Seção 8).</p>
             <h2>6. Direitos dos Titulares de Dados</h2>
             <p>Os usuários podem exercer os seguintes direitos como titulares de dados:</p>
             <ul>
@@ -970,6 +1175,20 @@
                 <li>Provedor: Google LLC</li>
                 <li>Finalidade: Relatórios de falhas e análise de estabilidade</li>
                 <li>Dados fornecidos: Informações de dispositivo não pessoalmente identificáveis e registros de falhas</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — Bombi, CatDog (캣도그), Trend Chart</strong></p>
+            <ul>
+                <li>Fornecedor: Google LLC</li>
+                <li>Finalidade: estatísticas de uso dos recursos</li>
+                <li>Dados fornecidos: ID da instância do app, eventos como telas vistas e recursos usados e sobre o quê (ex.: anúncio de animal ou título de tendência visto) e informações do dispositivo. Perfis e mensagens do Bombi não são enviados.</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, MeongNyangTalk</strong></p>
+            <ul>
+                <li>Fornecedor: Google LLC</li>
+                <li>Finalidade: análise por IA — reconhecer ingredientes em uma foto da geladeira e sugerir receitas (냉장고 털기) e interpretar um som de pet gravado (MeongNyangTalk)</li>
+                <li>Dados fornecidos: apenas a foto (냉장고 털기) ou a gravação (MeongNyangTalk) que o usuário tira ou escolhe para análise, junto com o pedido de análise. Nenhuma conta ou identificador de publicidade é incluído.</li>
+                <li>Forma de envio: por meio do nosso servidor de retransmissão (Cloudflare Workers da Cloudflare, Inc.), que encaminha o pedido ao Gemini e não o armazena. Se o usuário inserir a própria chave de API do Gemini no app, o pedido vai direto ao Google. O Google trata os dados conforme os termos da API do Gemini.</li>
+                <li>Os resultados ficam salvos apenas no dispositivo e são excluídos com o app.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -1024,11 +1243,24 @@
                 <li>A localização é processada apenas no dispositivo e não é enviada nem armazenada por nós ou por qualquer provedor de publicidade ou análise.</li>
                 <li>Favoritos e configurações ficam apenas no dispositivo e são apagados ao excluir o app.</li>
             </ul>
-            <h2>10. Privacidade Infantil</h2>
+            <h2 id="bombi-pt">10. Apps com cadastro e chat — Bombi (app de mensagens aleatórias)</h2>
+            <p>O Bombi permite trocar mensagens com outros usuários; por isso, diferente dos nossos outros apps, armazena as informações abaixo no Google Firebase (Authentication e Realtime Database). Somente maiores de 19 anos podem se cadastrar.</p>
+            <ul>
+                <li>Informações coletadas: e-mail e senha (gerenciados pelo Firebase Authentication; não podemos ver senhas), apelido, gênero, data de nascimento, localização aproximada (coordenadas obtidas com baixa precisão sem a permissão de localização precisa e o nome da região em nível de cidade/bairro), datas de cadastro e de última atividade, um ID de sessão para detectar login em outro dispositivo, as mensagens trocadas e seus horários, a lista de bloqueios e as denúncias</li>
+                <li>Finalidade: identificar membros e fazer login, entregar mensagens a usuários aleatórios e conversas 1:1, mostrar apelido, gênero, idade e região aos interlocutores, e tratar denúncias e restringir usuários abusivos</li>
+                <li>Visibilidade: apelido, gênero, idade e região são mostrados aos usuários com quem você troca mensagens.</li>
+                <li>Operador e transferência internacional: a Google LLC (Firebase) armazena os dados em servidores nos Estados Unidos. Os dados são enviados pela rede durante o uso do app e mantidos pelo período abaixo.</li>
+                <li>Retenção e exclusão: mantidos até o usuário excluir a conta. "Minhas informações → Excluir conta" no app exclui imediatamente a conta, o perfil, a lista de conversas e as salas e mensagens das quais o usuário participou. Cada conversa pode ser apagada a qualquer momento com "Sair" na sala. As denúncias podem ser mantidas após a exclusão da conta para evitar abusos e são excluídas mediante solicitação.</li>
+                <li>Pedidos de exclusão: se você apagou o app ou não consegue entrar, escreva para <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> a partir do e-mail cadastrado para pedir a exclusão da conta. Excluiremos as informações acima após verificar sua identidade.</li>
+                <li>Denunciar e bloquear: na sala de chat você pode denunciar o outro usuário (o motivo e as mensagens recentes dessa conversa são incluídos) ou bloqueá-lo. Usuários bloqueados não podem mais trocar mensagens entre si.</li>
+                <li>Perfis e mensagens não são compartilhados com parceiros de publicidade ou análise (AdMob e Firebase Analytics da Seção 8).</li>
+            </ul>
+            <h2>11. Privacidade Infantil</h2>
             <p>Nossos aplicativos são destinados a todos os grupos etários e não coletam informações pessoais de nenhum usuário. Os anúncios no aplicativo são exibidos de acordo com as políticas do Google AdMob.</p>
-            <h2>11. Responsável pela Privacidade</h2>
+            <p>No entanto, o Bombi (Seção 10) coleta as informações ali descritas e está disponível apenas para maiores de 19 anos.</p>
+            <h2>12. Responsável pela Privacidade</h2>
             <p>E-mail: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. Créditos de Recursos de Design</h2>
+            <h2>13. Créditos de Recursos de Design</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -1040,11 +1272,12 @@
         <!-- Vietnamese -->
         <div id="lang-vi" class="lang-content">
             <h1>Chính Sách Bảo Mật Ứng Dụng</h1>
-            <p class="effective-date">Ngày hiệu lực: 7 tháng 12 năm 2026</p>
+            <p class="effective-date">Ngày hiệu lực: 12 tháng 12 năm 2026</p>
             <p>Các ứng dụng của Gonigon có chính sách bảo mật sau đây để bảo vệ thông tin cá nhân và quyền lợi của người dùng theo luật bảo mật hiện hành.</p>
             <p>Mọi thay đổi đối với chính sách bảo mật này sẽ được thông báo qua ứng dụng và trang web này.</p>
             <h2>1. Mục Đích Xử Lý Thông Tin Cá Nhân</h2>
             <p>Ứng dụng của chúng tôi là ứng dụng độc lập, không thu thập thông tin cá nhân, không vận hành máy chủ riêng và không thu thập dữ liệu người dùng.</p>
+            <p>Ngoại lệ: Bombi, ứng dụng có đăng ký và trò chuyện, lưu thông tin nêu tại Mục 10 trên máy chủ Google Firebase; tính năng phân tích AI của 냉장고 털기 (ứng dụng gợi ý món ăn từ ảnh tủ lạnh) và MeongNyangTalk (ứng dụng âm thanh thú cưng) gửi ảnh hoặc bản ghi âm do người dùng chọn tới Google Gemini để phân tích (Mục 8).</p>
             <p>Chúng tôi có thể thu thập thông tin không thể nhận dạng cá nhân thông qua các tính năng dịch vụ iOS và Android và dịch vụ quảng cáo dựa trên phần thưởng mà không thể liên kết với các cá nhân cụ thể.</p>
             <p>Chúng tôi không lưu trữ hoặc sử dụng thông tin cá nhân riêng biệt.</p>
             <h2>2. Tệp Thông Tin Cá Nhân</h2>
@@ -1060,6 +1293,7 @@
             <p>Chúng tôi không cung cấp thông tin cá nhân cho bên thứ ba.</p>
             <h2>5. Ủy Thác Xử Lý Thông Tin Cá Nhân</h2>
             <p>Chúng tôi không ủy thác việc xử lý thông tin cá nhân cho người khác.</p>
+            <p>Ngoại lệ: dữ liệu tài khoản và trò chuyện của Bombi do Google LLC (Firebase) lưu trữ và xử lý (Mục 10); phân tích AI của 냉장고 털기 và MeongNyangTalk do Google LLC (Gemini API) xử lý (Mục 8).</p>
             <h2>6. Quyền của Chủ Thể Dữ Liệu</h2>
             <p>Người dùng có thể thực hiện các quyền sau với tư cách là chủ thể dữ liệu:</p>
             <ul>
@@ -1087,6 +1321,20 @@
                 <li>Nhà cung cấp: Google LLC</li>
                 <li>Mục đích: Báo cáo sự cố ứng dụng và phân tích tính ổn định</li>
                 <li>Dữ liệu cung cấp: Thông tin thiết bị không thể nhận dạng cá nhân và nhật ký sự cố</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — Bombi, CatDog (캣도그), Trend Chart</strong></p>
+            <ul>
+                <li>Nhà cung cấp: Google LLC</li>
+                <li>Mục đích: thống kê việc sử dụng tính năng</li>
+                <li>Dữ liệu cung cấp: ID phiên bản ứng dụng, các sự kiện như màn hình đã xem, tính năng đã dùng và đối tượng của nó (ví dụ: tin về thú cưng hoặc tiêu đề xu hướng đã xem), và thông tin thiết bị. Hồ sơ và tin nhắn của Bombi không được gửi.</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, MeongNyangTalk</strong></p>
+            <ul>
+                <li>Nhà cung cấp: Google LLC</li>
+                <li>Mục đích: phân tích AI — nhận diện nguyên liệu trong ảnh tủ lạnh và gợi ý công thức (냉장고 털기), diễn giải âm thanh thú cưng đã ghi (MeongNyangTalk)</li>
+                <li>Dữ liệu cung cấp: chỉ ảnh (냉장고 털기) hoặc bản ghi âm (MeongNyangTalk) mà người dùng chụp hoặc chọn để phân tích, kèm yêu cầu phân tích. Không kèm tài khoản hay mã định danh quảng cáo.</li>
+                <li>Cách gửi: qua máy chủ trung chuyển của chúng tôi (Cloudflare Workers của Cloudflare, Inc.), máy chủ này chuyển yêu cầu tới Gemini và không lưu lại. Nếu người dùng nhập khóa API Gemini của riêng mình trong ứng dụng, yêu cầu được gửi thẳng tới Google. Google xử lý dữ liệu theo điều khoản của Gemini API.</li>
+                <li>Kết quả phân tích chỉ được lưu trên thiết bị và bị xóa khi xóa ứng dụng.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -1141,11 +1389,24 @@
                 <li>Dữ liệu vị trí chỉ được xử lý trên thiết bị và không được gửi đến hay lưu trữ bởi chúng tôi hoặc bất kỳ nhà cung cấp quảng cáo, phân tích nào.</li>
                 <li>Mục yêu thích và cài đặt chỉ lưu trên thiết bị và bị xóa khi xóa ứng dụng.</li>
             </ul>
-            <h2>10. Quyền Riêng Tư của Trẻ Em</h2>
+            <h2 id="bombi-vi">10. Ứng dụng có đăng ký và trò chuyện — Bombi (ứng dụng tin nhắn ngẫu nhiên)</h2>
+            <p>Bombi cho phép trao đổi tin nhắn với người dùng khác, vì vậy khác với các ứng dụng khác của chúng tôi, Bombi lưu các thông tin sau trên Google Firebase (Authentication và Realtime Database). Chỉ người từ 19 tuổi trở lên mới được đăng ký.</p>
+            <ul>
+                <li>Thông tin thu thập: địa chỉ email và mật khẩu (do Firebase Authentication quản lý; chúng tôi không thể xem mật khẩu), biệt danh, giới tính, ngày sinh, vị trí gần đúng (tọa độ lấy với độ chính xác thấp mà không dùng quyền vị trí chính xác và tên khu vực cấp thành phố/quận), thời điểm đăng ký và hoạt động gần nhất, ID phiên để phát hiện đăng nhập trên thiết bị khác, tin nhắn đã trao đổi và thời gian, danh sách chặn và nội dung báo cáo</li>
+                <li>Mục đích: nhận diện thành viên và đăng nhập, gửi tin nhắn tới người dùng ngẫu nhiên và trò chuyện 1:1, hiển thị biệt danh, giới tính, tuổi và khu vực cho người trò chuyện, xử lý báo cáo và hạn chế người dùng vi phạm</li>
+                <li>Phạm vi hiển thị: biệt danh, giới tính, tuổi và khu vực được hiển thị cho người bạn trao đổi tin nhắn.</li>
+                <li>Bên xử lý và chuyển ra nước ngoài: Google LLC (Firebase) lưu dữ liệu trên máy chủ tại Hoa Kỳ. Dữ liệu được gửi qua mạng khi sử dụng ứng dụng và được lưu trong thời hạn dưới đây.</li>
+                <li>Thời hạn lưu và xóa: lưu cho đến khi người dùng xóa tài khoản. "Thông tin của tôi → Xóa tài khoản" trong ứng dụng sẽ xóa ngay tài khoản, hồ sơ, danh sách trò chuyện cùng các phòng trò chuyện và tin nhắn mà người dùng đã tham gia. Có thể xóa từng cuộc trò chuyện bất cứ lúc nào bằng "Rời phòng". Báo cáo có thể được giữ lại sau khi xóa tài khoản để ngăn lạm dụng và sẽ bị xóa khi có yêu cầu.</li>
+                <li>Yêu cầu xóa: nếu bạn đã xóa ứng dụng hoặc không thể đăng nhập, hãy gửi email tới <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> từ địa chỉ đã đăng ký để yêu cầu xóa tài khoản. Chúng tôi sẽ xóa các thông tin trên sau khi xác minh danh tính.</li>
+                <li>Báo cáo và chặn: trong phòng trò chuyện, bạn có thể báo cáo người kia (kèm lý do và các tin nhắn gần đây của cuộc trò chuyện đó) hoặc chặn họ. Người bị chặn và người chặn không thể trao đổi tin nhắn với nhau nữa.</li>
+                <li>Hồ sơ và tin nhắn không được chia sẻ với đối tác quảng cáo hoặc phân tích (AdMob và Firebase Analytics tại Mục 8).</li>
+            </ul>
+            <h2>11. Quyền Riêng Tư của Trẻ Em</h2>
             <p>Ứng dụng của chúng tôi dành cho mọi lứa tuổi và không thu thập thông tin cá nhân từ bất kỳ người dùng nào. Quảng cáo trong ứng dụng được hiển thị theo chính sách của Google AdMob.</p>
-            <h2>11. Người Phụ Trách Bảo Mật</h2>
+            <p>Tuy nhiên, Bombi (Mục 10) thu thập các thông tin nêu tại mục đó và chỉ dành cho người từ 19 tuổi trở lên.</p>
+            <h2>12. Người Phụ Trách Bảo Mật</h2>
             <p>Email: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. Nguồn Tài Nguyên Thiết Kế</h2>
+            <h2>13. Nguồn Tài Nguyên Thiết Kế</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -1157,11 +1418,12 @@
         <!-- Thai -->
         <div id="lang-th" class="lang-content">
             <h1>นโยบายความเป็นส่วนตัวของแอปพลิเคชัน</h1>
-            <p class="effective-date">วันที่มีผลบังคับใช้: 7 ธันวาคม 2026</p>
+            <p class="effective-date">วันที่มีผลบังคับใช้: 12 ธันวาคม 2026</p>
             <p>แอปพลิเคชันของ Gonigon มีนโยบายความเป็นส่วนตัวดังต่อไปนี้เพื่อปกป้องข้อมูลส่วนบุคคลและสิทธิ์ของผู้ใช้ตามกฎหมายความเป็นส่วนตัวที่เกี่ยวข้อง</p>
             <p>การเปลี่ยนแปลงใด ๆ ในนโยบายความเป็นส่วนตัวนี้จะประกาศผ่านแอปพลิเคชันและเว็บไซต์นี้</p>
             <h2>1. วัตถุประสงค์ในการประมวลผลข้อมูลส่วนบุคคล</h2>
             <p>แอปพลิเคชันของเราเป็นแอปพลิเคชันแบบสแตนด์อโลนที่ไม่เก็บรวบรวมข้อมูลส่วนบุคคล ไม่ดำเนินการเซิร์ฟเวอร์แยกต่างหาก และไม่เก็บรวบรวมข้อมูลผู้ใช้</p>
+            <p>ข้อยกเว้น: Bombi ซึ่งมีการสมัครสมาชิกและแชต จะจัดเก็บข้อมูลตามข้อ 10 ไว้บนเซิร์ฟเวอร์ของ Google Firebase และฟังก์ชันวิเคราะห์ด้วย AI ของ 냉장고 털기 (แอปแนะนำเมนูจากรูปตู้เย็น) และ MeongNyangTalk (แอปเสียงสัตว์เลี้ยง) จะส่งรูปภาพหรือเสียงที่ผู้ใช้เลือกไปยัง Google Gemini เพื่อวิเคราะห์ (ข้อ 8)</p>
             <p>เราอาจเก็บรวบรวมข้อมูลที่ไม่สามารถระบุตัวตนได้ผ่านคุณสมบัติบริการ iOS และ Android และบริการโฆษณาที่ไม่สามารถเชื่อมโยงกับบุคคลใดบุคคลหนึ่งได้</p>
             <p>เราไม่จัดเก็บหรือใช้ข้อมูลส่วนบุคคลแยกต่างหาก</p>
             <h2>2. ไฟล์ข้อมูลส่วนบุคคล</h2>
@@ -1177,6 +1439,7 @@
             <p>เราไม่ให้ข้อมูลส่วนบุคคลแก่บุคคลที่สาม</p>
             <h2>5. การมอบหมายการประมวลผลข้อมูลส่วนบุคคล</h2>
             <p>เราไม่มอบหมายการประมวลผลข้อมูลส่วนบุคคลให้ผู้อื่น</p>
+            <p>ข้อยกเว้น: ข้อมูลบัญชีและแชตของ Bombi จัดเก็บและประมวลผลโดย Google LLC (Firebase) (ข้อ 10) และการวิเคราะห์ด้วย AI ของ 냉장고 털기 และ MeongNyangTalk ประมวลผลโดย Google LLC (Gemini API) (ข้อ 8)</p>
             <h2>6. สิทธิ์ของเจ้าของข้อมูล</h2>
             <p>ผู้ใช้สามารถใช้สิทธิ์ต่อไปนี้ในฐานะเจ้าของข้อมูล:</p>
             <ul>
@@ -1204,6 +1467,20 @@
                 <li>ผู้ให้บริการ: Google LLC</li>
                 <li>วัตถุประสงค์: การรายงานข้อขัดข้องของแอปและการวิเคราะห์ความเสถียร</li>
                 <li>ข้อมูลที่ให้: ข้อมูลอุปกรณ์ที่ไม่สามารถระบุตัวตนได้และบันทึกข้อขัดข้อง</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — Bombi, CatDog (캣도그), Trend Chart</strong></p>
+            <ul>
+                <li>ผู้ให้บริการ: Google LLC</li>
+                <li>วัตถุประสงค์: สถิติการใช้งานฟังก์ชัน</li>
+                <li>ข้อมูลที่ให้: รหัสอินสแตนซ์ของแอป เหตุการณ์ เช่น หน้าจอที่ดู ฟังก์ชันที่ใช้และสิ่งที่ใช้ (เช่น ประกาศสัตว์หรือหัวข้อเทรนด์ที่ดู) และข้อมูลอุปกรณ์ ไม่มีการส่งโปรไฟล์และข้อความของ Bombi</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, MeongNyangTalk</strong></p>
+            <ul>
+                <li>ผู้ให้บริการ: Google LLC</li>
+                <li>วัตถุประสงค์: การวิเคราะห์ด้วย AI — จดจำวัตถุดิบในรูปตู้เย็นและแนะนำสูตรอาหาร (냉장고 털기) และตีความเสียงสัตว์เลี้ยงที่บันทึก (MeongNyangTalk)</li>
+                <li>ข้อมูลที่ให้: เฉพาะรูปภาพ (냉장고 털기) หรือเสียงที่บันทึก (MeongNyangTalk) ที่ผู้ใช้ถ่ายหรือเลือกเพื่อวิเคราะห์ พร้อมคำขอวิเคราะห์ ไม่รวมบัญชีหรือตัวระบุโฆษณา</li>
+                <li>วิธีส่ง: ผ่านเซิร์ฟเวอร์ตัวกลางของเรา (Cloudflare Workers ของ Cloudflare, Inc.) ซึ่งส่งต่อคำขอไปยัง Gemini และไม่จัดเก็บไว้ หากผู้ใช้ใส่คีย์ Gemini API ของตนเองในแอป คำขอจะส่งตรงไปยัง Google โดย Google ประมวลผลข้อมูลตามข้อกำหนดของ Gemini API</li>
+                <li>ผลการวิเคราะห์จัดเก็บไว้ในอุปกรณ์เท่านั้น และจะถูกลบเมื่อลบแอป</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -1258,11 +1535,24 @@
                 <li>ข้อมูลตำแหน่งประมวลผลบนอุปกรณ์เท่านั้น และไม่ถูกส่งหรือจัดเก็บโดยเราหรือผู้ให้บริการโฆษณาหรือการวิเคราะห์ใด ๆ</li>
                 <li>รายการโปรดและการตั้งค่าจัดเก็บบนอุปกรณ์เท่านั้น และจะถูกลบเมื่อลบแอป</li>
             </ul>
-            <h2>10. ความเป็นส่วนตัวของเด็ก</h2>
+            <h2 id="bombi-th">10. แอปที่มีการสมัครสมาชิกและแชต — Bombi (แอปข้อความสุ่ม)</h2>
+            <p>Bombi เป็นบริการรับส่งข้อความกับผู้ใช้อื่น จึงจัดเก็บข้อมูลต่อไปนี้ไว้บน Google Firebase (Authentication และ Realtime Database) ซึ่งต่างจากแอปอื่นของเรา สมัครได้เฉพาะผู้ที่มีอายุ 19 ปีขึ้นไป</p>
+            <ul>
+                <li>ข้อมูลที่เก็บ: อีเมลและรหัสผ่าน (จัดการโดย Firebase Authentication เราไม่สามารถดูรหัสผ่านได้) ชื่อเล่น เพศ วันเกิด ตำแหน่งโดยประมาณ (พิกัดความแม่นยำต่ำที่ได้โดยไม่ใช้สิทธิ์ตำแหน่งที่แม่นยำ และชื่อพื้นที่ระดับเมือง/เขต) เวลาสมัครและเวลาใช้งานล่าสุด รหัสเซสชันสำหรับตรวจจับการเข้าสู่ระบบจากอุปกรณ์อื่น ข้อความที่รับส่งพร้อมเวลา รายชื่อที่บล็อก และเนื้อหาการรายงาน</li>
+                <li>วัตถุประสงค์: ระบุตัวสมาชิกและเข้าสู่ระบบ ส่งข้อความถึงผู้ใช้แบบสุ่มและแชต 1:1 แสดงชื่อเล่น เพศ อายุ และพื้นที่ให้คู่สนทนาเห็น จัดการการรายงานและจำกัดผู้ใช้ที่ไม่เหมาะสม</li>
+                <li>การเปิดเผย: ชื่อเล่น เพศ อายุ และพื้นที่จะแสดงให้ผู้ใช้ที่คุณรับส่งข้อความด้วยเห็น</li>
+                <li>ผู้ประมวลผลและการโอนไปต่างประเทศ: Google LLC (Firebase) จัดเก็บข้อมูลบนเซิร์ฟเวอร์ในสหรัฐอเมริกา ข้อมูลถูกส่งผ่านเครือข่ายขณะใช้แอปและเก็บไว้ตามระยะเวลาด้านล่าง</li>
+                <li>ระยะเวลาเก็บและการลบ: เก็บไว้จนกว่าผู้ใช้จะลบบัญชี การกด "ข้อมูลของฉัน → ลบบัญชี" ในแอปจะลบบัญชี โปรไฟล์ รายการแชต รวมถึงห้องแชตและข้อความที่ผู้ใช้เข้าร่วมทันที สามารถลบแต่ละการสนทนาได้ทุกเมื่อด้วย "ออก" ในห้องแชต บันทึกการรายงานอาจถูกเก็บไว้หลังลบบัญชีเพื่อป้องกันการละเมิด และจะลบเมื่อมีการร้องขอ</li>
+                <li>การขอลบ: หากคุณลบแอปแล้วหรือเข้าสู่ระบบไม่ได้ ให้ส่งอีเมลจากที่อยู่ที่ใช้สมัครไปที่ <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> เพื่อขอลบบัญชี เราจะลบข้อมูลข้างต้นหลังยืนยันตัวตน</li>
+                <li>การรายงานและบล็อก: ในห้องแชตคุณสามารถรายงานอีกฝ่าย (พร้อมเหตุผลและข้อความล่าสุดของการสนทนานั้น) หรือบล็อกได้ เมื่อบล็อกแล้วจะไม่สามารถรับส่งข้อความกันได้อีก</li>
+                <li>โปรไฟล์และข้อความจะไม่ถูกแบ่งปันกับพันธมิตรด้านโฆษณาหรือการวิเคราะห์ (AdMob และ Firebase Analytics ในข้อ 8)</li>
+            </ul>
+            <h2>11. ความเป็นส่วนตัวของเด็ก</h2>
             <p>แอปพลิเคชันของเราสำหรับทุกกลุ่มอายุและไม่เก็บรวบรวมข้อมูลส่วนบุคคลจากผู้ใช้คนใด โฆษณาในแอปจะแสดงตามนโยบายของ Google AdMob</p>
-            <h2>11. เจ้าหน้าที่ดูแลความเป็นส่วนตัว</h2>
+            <p>อย่างไรก็ตาม Bombi (ข้อ 10) เก็บข้อมูลตามที่ระบุในข้อนั้น และเปิดให้เฉพาะผู้ที่มีอายุ 19 ปีขึ้นไป</p>
+            <h2>12. เจ้าหน้าที่ดูแลความเป็นส่วนตัว</h2>
             <p>อีเมล: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. แหล่งที่มาของทรัพยากรการออกแบบ</h2>
+            <h2>13. แหล่งที่มาของทรัพยากรการออกแบบ</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -1274,11 +1564,12 @@
         <!-- Indonesian -->
         <div id="lang-id" class="lang-content">
             <h1>Kebijakan Privasi Aplikasi</h1>
-            <p class="effective-date">Tanggal berlaku: 7 Desember 2026</p>
+            <p class="effective-date">Tanggal berlaku: 12 Desember 2026</p>
             <p>Aplikasi Gonigon memiliki kebijakan privasi berikut untuk melindungi informasi pribadi dan hak pengguna sesuai dengan undang-undang privasi yang berlaku.</p>
             <p>Setiap perubahan pada kebijakan privasi ini akan diumumkan melalui aplikasi dan situs web ini.</p>
             <h2>1. Tujuan Pemrosesan Informasi Pribadi</h2>
             <p>Aplikasi kami adalah aplikasi mandiri yang tidak mengumpulkan informasi pribadi, tidak mengoperasikan server terpisah, dan tidak mengumpulkan data pengguna.</p>
+            <p>Pengecualian: Bombi, yang memiliki pendaftaran dan obrolan, menyimpan informasi yang dijelaskan di Bagian 10 pada server Google Firebase, dan fitur analisis AI pada 냉장고 털기 (aplikasi resep dari foto kulkas) dan MeongNyangTalk (aplikasi suara hewan peliharaan) mengirim foto atau rekaman yang dipilih pengguna ke Google Gemini untuk dianalisis (Bagian 8).</p>
             <p>Kami mungkin mengumpulkan informasi yang tidak dapat diidentifikasi secara pribadi melalui fitur layanan iOS dan Android serta layanan iklan berbasis hadiah yang tidak dapat dikaitkan dengan individu tertentu.</p>
             <p>Kami tidak menyimpan atau menggunakan informasi pribadi secara terpisah.</p>
             <h2>2. File Informasi Pribadi</h2>
@@ -1294,6 +1585,7 @@
             <p>Kami tidak menyediakan informasi pribadi kepada pihak ketiga.</p>
             <h2>5. Pendelegasian Pemrosesan Informasi Pribadi</h2>
             <p>Kami tidak mendelegasikan pemrosesan informasi pribadi kepada pihak lain.</p>
+            <p>Pengecualian: data akun dan obrolan Bombi disimpan dan diproses oleh Google LLC (Firebase) (Bagian 10), dan analisis AI pada 냉장고 털기 dan MeongNyangTalk diproses oleh Google LLC (Gemini API) (Bagian 8).</p>
             <h2>6. Hak Subjek Data</h2>
             <p>Pengguna dapat menggunakan hak-hak berikut sebagai subjek data:</p>
             <ul>
@@ -1321,6 +1613,20 @@
                 <li>Penyedia: Google LLC</li>
                 <li>Tujuan: Pelaporan kerusakan aplikasi dan analisis stabilitas</li>
                 <li>Data yang disediakan: Informasi perangkat yang tidak dapat diidentifikasi secara pribadi dan log kerusakan</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — Bombi, CatDog (캣도그), Trend Chart</strong></p>
+            <ul>
+                <li>Penyedia: Google LLC</li>
+                <li>Tujuan: statistik penggunaan fitur</li>
+                <li>Data yang diberikan: ID instans aplikasi, peristiwa seperti layar yang dilihat dan fitur yang digunakan beserta objeknya (mis. pengumuman hewan atau judul tren yang dilihat), dan informasi perangkat. Profil dan pesan Bombi tidak dikirim.</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, MeongNyangTalk</strong></p>
+            <ul>
+                <li>Penyedia: Google LLC</li>
+                <li>Tujuan: analisis AI — mengenali bahan makanan dalam foto kulkas dan menyarankan resep (냉장고 털기), serta menafsirkan suara hewan peliharaan yang direkam (MeongNyangTalk)</li>
+                <li>Data yang diberikan: hanya foto (냉장고 털기) atau rekaman (MeongNyangTalk) yang diambil atau dipilih pengguna untuk dianalisis, beserta permintaan analisis. Tidak menyertakan akun atau ID iklan.</li>
+                <li>Cara pengiriman: melalui server perantara kami (Cloudflare Workers milik Cloudflare, Inc.) yang meneruskan permintaan ke Gemini dan tidak menyimpannya. Jika pengguna memasukkan kunci API Gemini sendiri di aplikasi, permintaan dikirim langsung ke Google. Google memproses data sesuai ketentuan Gemini API.</li>
+                <li>Hasil analisis hanya disimpan di perangkat dan terhapus saat aplikasi dihapus.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -1375,11 +1681,24 @@
                 <li>Data lokasi hanya diproses di perangkat dan tidak dikirim ke atau disimpan oleh kami maupun penyedia iklan atau analitik mana pun.</li>
                 <li>Favorit dan pengaturan hanya disimpan di perangkat dan terhapus saat aplikasi dihapus.</li>
             </ul>
-            <h2>10. Privasi Anak</h2>
+            <h2 id="bombi-id">10. Aplikasi dengan Pendaftaran dan Obrolan — Bombi (aplikasi pesan acak)</h2>
+            <p>Bombi memungkinkan pengguna bertukar pesan dengan pengguna lain, sehingga berbeda dengan aplikasi kami lainnya, Bombi menyimpan informasi berikut di Google Firebase (Authentication dan Realtime Database). Hanya pengguna berusia 19 tahun ke atas yang dapat mendaftar.</p>
+            <ul>
+                <li>Informasi yang dikumpulkan: alamat email dan kata sandi (dikelola oleh Firebase Authentication; kami tidak dapat melihat kata sandi), nama panggilan, jenis kelamin, tanggal lahir, lokasi perkiraan (koordinat berakurasi rendah tanpa izin lokasi akurat dan nama wilayah tingkat kota/distrik), waktu pendaftaran dan aktivitas terakhir, ID sesi untuk mendeteksi login di perangkat lain, pesan yang dipertukarkan beserta waktunya, daftar blokir, dan laporan</li>
+                <li>Tujuan: mengidentifikasi anggota dan login, mengirim pesan ke pengguna acak dan obrolan 1:1, menampilkan nama panggilan, jenis kelamin, usia, dan wilayah kepada lawan bicara, serta menangani laporan dan membatasi pengguna yang menyalahgunakan layanan</li>
+                <li>Visibilitas: nama panggilan, jenis kelamin, usia, dan wilayah ditampilkan kepada pengguna yang bertukar pesan dengan Anda.</li>
+                <li>Pemroses dan transfer ke luar negeri: Google LLC (Firebase) menyimpan data di server di Amerika Serikat. Data dikirim melalui jaringan saat aplikasi digunakan dan disimpan selama jangka waktu di bawah.</li>
+                <li>Penyimpanan dan penghapusan: disimpan hingga pengguna menghapus akun. "Info Saya → Hapus akun" di aplikasi langsung menghapus akun, profil, daftar obrolan, serta ruang obrolan dan pesan yang diikuti pengguna. Setiap percakapan dapat dihapus kapan saja dengan "Keluar" di ruang obrolan. Laporan dapat disimpan setelah akun dihapus untuk mencegah penyalahgunaan dan dihapus atas permintaan.</li>
+                <li>Permintaan penghapusan: jika Anda sudah menghapus aplikasi atau tidak dapat login, kirim email ke <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> dari alamat yang Anda daftarkan untuk meminta penghapusan akun. Kami akan menghapus informasi di atas setelah memverifikasi identitas Anda.</li>
+                <li>Melaporkan dan memblokir: di ruang obrolan Anda dapat melaporkan pengguna lain (alasan dan pesan terbaru percakapan itu disertakan) atau memblokirnya. Pengguna yang diblokir tidak dapat lagi bertukar pesan satu sama lain.</li>
+                <li>Profil dan pesan tidak dibagikan kepada mitra iklan atau analitik (AdMob dan Firebase Analytics di Bagian 8).</li>
+            </ul>
+            <h2>11. Privasi Anak</h2>
             <p>Aplikasi kami ditujukan untuk semua kelompok usia dan tidak mengumpulkan informasi pribadi dari pengguna mana pun. Iklan dalam aplikasi ditampilkan sesuai dengan kebijakan Google AdMob.</p>
-            <h2>11. Penanggung Jawab Privasi</h2>
+            <p>Namun, Bombi (Bagian 10) mengumpulkan informasi yang dijelaskan di sana dan hanya tersedia bagi pengguna berusia 19 tahun ke atas.</p>
+            <h2>12. Penanggung Jawab Privasi</h2>
             <p>Email: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. Kredit Sumber Daya Desain</h2>
+            <h2>13. Kredit Sumber Daya Desain</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
@@ -1391,11 +1710,12 @@
         <!-- Hindi -->
         <div id="lang-hi" class="lang-content">
             <h1>ऐप गोपनीयता नीति</h1>
-            <p class="effective-date">प्रभावी तिथि: 7 दिसंबर 2026</p>
+            <p class="effective-date">प्रभावी तिथि: 12 दिसंबर 2026</p>
             <p>Gonigon के एप्लिकेशन लागू गोपनीयता कानूनों के अनुसार उपयोगकर्ताओं की व्यक्तिगत जानकारी और अधिकारों की सुरक्षा के लिए निम्नलिखित गोपनीयता नीति रखते हैं।</p>
             <p>इस गोपनीयता नीति में कोई भी परिवर्तन ऐप और इस वेबसाइट के माध्यम से सूचित किया जाएगा।</p>
             <h2>1. व्यक्तिगत जानकारी के प्रसंस्करण का उद्देश्य</h2>
             <p>हमारे एप्लिकेशन स्वतंत्र एप्लिकेशन हैं जो व्यक्तिगत जानकारी एकत्र नहीं करते, अलग सर्वर संचालित नहीं करते और उपयोगकर्ता डेटा एकत्र नहीं करते।</p>
+            <p>अपवाद: साइन-अप और चैट सुविधा वाला Bombi खंड 10 में बताई गई जानकारी Google Firebase सर्वर पर संग्रहीत करता है, और 냉장고 털기 (फ्रिज की फोटो से रेसिपी ऐप) तथा MeongNyangTalk (पालतू जानवरों की आवाज़ ऐप) की AI विश्लेषण सुविधाएँ उपयोगकर्ता द्वारा चुनी गई फोटो या रिकॉर्डिंग को विश्लेषण के लिए Google Gemini को भेजती हैं (खंड 8)।</p>
             <p>हम iOS और Android सेवा सुविधाओं और पुरस्कार-आधारित विज्ञापन सेवाओं के माध्यम से गैर-व्यक्तिगत पहचान योग्य जानकारी एकत्र कर सकते हैं जिसे विशिष्ट व्यक्तियों से नहीं जोड़ा जा सकता।</p>
             <p>हम अलग से व्यक्तिगत जानकारी संग्रहीत या उपयोग नहीं करते।</p>
             <h2>2. व्यक्तिगत जानकारी फ़ाइलें</h2>
@@ -1411,6 +1731,7 @@
             <p>हम तीसरे पक्ष को व्यक्तिगत जानकारी प्रदान नहीं करते।</p>
             <h2>5. व्यक्तिगत जानकारी प्रसंस्करण का प्रत्यायोजन</h2>
             <p>हम व्यक्तिगत जानकारी के प्रसंस्करण को दूसरों को नहीं सौंपते।</p>
+            <p>अपवाद: Bombi के खाते और चैट डेटा को Google LLC (Firebase) संग्रहीत और संसाधित करता है (खंड 10), और 냉장고 털기 तथा MeongNyangTalk का AI विश्लेषण Google LLC (Gemini API) संसाधित करता है (खंड 8)।</p>
             <h2>6. डेटा विषयों के अधिकार</h2>
             <p>उपयोगकर्ता डेटा विषयों के रूप में निम्नलिखित अधिकारों का प्रयोग कर सकते हैं:</p>
             <ul>
@@ -1438,6 +1759,20 @@
                 <li>प्रदाता: Google LLC</li>
                 <li>उद्देश्य: ऐप क्रैश रिपोर्टिंग और स्थिरता विश्लेषण</li>
                 <li>प्रदान किया गया डेटा: गैर-व्यक्तिगत पहचान योग्य डिवाइस जानकारी और क्रैश लॉग</li>
+            </ul>
+            <p><strong>Firebase Analytics (iOS, Android) — Bombi, CatDog (캣도그), Trend Chart</strong></p>
+            <ul>
+                <li>प्रदाता: Google LLC</li>
+                <li>उद्देश्य: सुविधाओं के उपयोग का सांख्यिकीय विश्लेषण</li>
+                <li>प्रदान किया गया डेटा: ऐप इंस्टेंस ID, देखी गई स्क्रीन, उपयोग की गई सुविधाएँ और उनका विषय (जैसे देखी गई पशु सूचना या ट्रेंड शीर्षक) जैसे इवेंट, और डिवाइस जानकारी। Bombi की प्रोफ़ाइल और संदेश नहीं भेजे जाते।</li>
+            </ul>
+            <p><strong>Google Gemini API (iOS, Android) — 냉장고 털기, MeongNyangTalk</strong></p>
+            <ul>
+                <li>प्रदाता: Google LLC</li>
+                <li>उद्देश्य: AI विश्लेषण — फ्रिज की फोटो में सामग्री पहचानना और रेसिपी सुझाना (냉장고 털기), तथा रिकॉर्ड की गई पालतू जानवर की आवाज़ की व्याख्या (MeongNyangTalk)</li>
+                <li>प्रदान किया गया डेटा: केवल वह फोटो (냉장고 털기) या रिकॉर्डिंग (MeongNyangTalk) जिसे उपयोगकर्ता विश्लेषण के लिए लेता या चुनता है, विश्लेषण अनुरोध के साथ। कोई खाता या विज्ञापन पहचानकर्ता शामिल नहीं होता।</li>
+                <li>भेजने का तरीका: हमारे रिले सर्वर (Cloudflare, Inc. का Cloudflare Workers) के माध्यम से, जो अनुरोध को Gemini तक पहुँचाता है और उसे संग्रहीत नहीं करता। यदि उपयोगकर्ता ऐप में अपनी Gemini API कुंजी डालता है, तो अनुरोध सीधे Google को जाता है। Google डेटा को Gemini API की शर्तों के अनुसार संसाधित करता है।</li>
+                <li>विश्लेषण परिणाम केवल डिवाइस पर संग्रहीत होते हैं और ऐप हटाने पर हट जाते हैं।</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -1492,11 +1827,24 @@
                 <li>स्थान डेटा केवल डिवाइस पर संसाधित होता है और हमें या किसी विज्ञापन/विश्लेषण प्रदाता को न भेजा जाता है न संग्रहीत किया जाता है।</li>
                 <li>पसंदीदा और सेटिंग्स केवल डिवाइस पर रहती हैं और ऐप हटाने पर हट जाती हैं।</li>
             </ul>
-            <h2>10. बच्चों की गोपनीयता</h2>
+            <h2 id="bombi-hi">10. साइन-अप और चैट वाले ऐप — Bombi (रैंडम संदेश ऐप)</h2>
+            <p>Bombi अन्य उपयोगकर्ताओं के साथ संदेशों का आदान-प्रदान करने देता है, इसलिए हमारे अन्य ऐप्स के विपरीत यह निम्न जानकारी Google Firebase (Authentication और Realtime Database) पर संग्रहीत करता है। केवल 19 वर्ष या उससे अधिक आयु के लोग ही साइन अप कर सकते हैं।</p>
+            <ul>
+                <li>एकत्र की गई जानकारी: ईमेल पता और पासवर्ड (Firebase Authentication द्वारा प्रबंधित; हम पासवर्ड नहीं देख सकते), उपनाम, लिंग, जन्मतिथि, अनुमानित स्थान (सटीक स्थान अनुमति के बिना कम सटीकता से प्राप्त निर्देशांक और शहर/ज़िला स्तर का क्षेत्र नाम), साइन-अप और अंतिम गतिविधि का समय, दूसरे डिवाइस पर लॉगिन पहचानने के लिए सत्र ID, आदान-प्रदान किए गए संदेश और उनका समय, ब्लॉक सूची, और रिपोर्ट</li>
+                <li>उद्देश्य: सदस्यों की पहचान और लॉगिन, रैंडम उपयोगकर्ताओं को संदेश पहुँचाना और 1:1 चैट, चैट साथी को उपनाम, लिंग, आयु और क्षेत्र दिखाना, तथा रिपोर्ट संभालना और दुरुपयोग करने वाले उपयोगकर्ताओं को प्रतिबंधित करना</li>
+                <li>दृश्यता: उपनाम, लिंग, आयु और क्षेत्र उन उपयोगकर्ताओं को दिखाए जाते हैं जिनसे आप संदेशों का आदान-प्रदान करते हैं।</li>
+                <li>प्रोसेसर और विदेश स्थानांतरण: Google LLC (Firebase) डेटा को संयुक्त राज्य अमेरिका के सर्वर पर संग्रहीत करता है। ऐप के उपयोग के दौरान डेटा नेटवर्क से भेजा जाता है और नीचे दी गई अवधि तक रखा जाता है।</li>
+                <li>संग्रहण अवधि और हटाना: उपयोगकर्ता द्वारा खाता हटाने तक रखा जाता है। ऐप में "मेरी जानकारी → खाता हटाएँ" दबाने पर खाता, प्रोफ़ाइल, चैट सूची और उपयोगकर्ता जिन चैट रूम व संदेशों में शामिल था, वे तुरंत हट जाते हैं। चैट रूम में "छोड़ें" से किसी भी बातचीत को कभी भी हटाया जा सकता है। दुरुपयोग रोकने के लिए रिपोर्ट खाता हटाने के बाद भी रखी जा सकती हैं और अनुरोध पर हटा दी जाती हैं।</li>
+                <li>हटाने का अनुरोध: यदि आपने ऐप हटा दिया है या लॉगिन नहीं कर पा रहे हैं, तो पंजीकृत ईमेल पते से <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> पर खाता हटाने का अनुरोध भेजें। पहचान सत्यापित करने के बाद हम ऊपर दी गई जानकारी हटा देंगे।</li>
+                <li>रिपोर्ट और ब्लॉक: चैट रूम में आप दूसरे उपयोगकर्ता की रिपोर्ट कर सकते हैं (कारण और उस बातचीत के हाल के संदेश शामिल होते हैं) या उन्हें ब्लॉक कर सकते हैं। ब्लॉक होने के बाद दोनों एक-दूसरे से संदेशों का आदान-प्रदान नहीं कर सकते।</li>
+                <li>प्रोफ़ाइल और संदेश विज्ञापन या एनालिटिक्स भागीदारों (खंड 8 के AdMob और Firebase Analytics) के साथ साझा नहीं किए जाते।</li>
+            </ul>
+            <h2>11. बच्चों की गोपनीयता</h2>
             <p>हमारे एप्लिकेशन सभी आयु समूहों के लिए हैं और किसी भी उपयोगकर्ता से व्यक्तिगत जानकारी एकत्र नहीं करते। इन-ऐप विज्ञापन Google AdMob नीतियों के अनुसार प्रदर्शित किए जाते हैं।</p>
-            <h2>11. गोपनीयता अधिकारी</h2>
+            <p>हालाँकि, Bombi (खंड 10) उस खंड में बताई गई जानकारी एकत्र करता है और केवल 19 वर्ष या उससे अधिक आयु के लोगों के लिए उपलब्ध है।</p>
+            <h2>12. गोपनीयता अधिकारी</h2>
             <p>ईमेल: <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a></p>
-            <h2>12. डिज़ाइन संसाधन क्रेडिट</h2>
+            <h2>13. डिज़ाइन संसाधन क्रेडिट</h2>
             <ul>
                 <li><a href="https://www.flaticon.com" target="_blank">https://www.flaticon.com</a></li>
                 <li><a href="https://pinterest.com" target="_blank">https://pinterest.com</a></li>
