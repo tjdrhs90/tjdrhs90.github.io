@@ -109,7 +109,7 @@
             <p>당사는 개인정보처리방침을 개정하는 경우 앱 화면 및 웹사이트 공지사항을 통하여 공지할 것입니다.</p>
             <h2>1. 개인정보의 처리 목적</h2>
             <p>본 어플리케이션은 개인정보를 수집하지 않는 독립 실행형 어플리케이션으로 별도의 서버를 운영하거나 정보를 수집하지 않습니다.</p>
-            <p>단, 회원 가입과 채팅 기능이 있는 봄비는 10항에 적은 정보를 Google Firebase 서버에 저장하고, AI 분석 기능이 있는 냉장고 털기·멍냥톡은 사용자가 고른 사진·녹음을 분석을 위해 Google Gemini 로 보냅니다(8항).</p>
+            <p>단, 회원 가입과 채팅 기능이 있는 봄비는 10항에 적은 정보를 Google Firebase 서버에 저장하고, AI 분석 기능이 있는 냉장고 털기·멍냥톡은 사용자가 고른 사진·녹음을 분석을 위해 Google Gemini 로 보냅니다(8항). OneTapCopy 는 사용자가 클라우드 동기화를 켠 경우에만 기기에서 암호화한 문구를 동기화 서버(Cloudflare)에 저장합니다(8항).</p>
             <p>당사는 iOS, Android 서비스 기능을 이용하기 위한 기능과 리워드용 광고서비스 등에서 특정 개인과 직접적인 관련이 없는, 개인식별이 불가능한 정보를 수집할 수 있습니다.</p>
             <p>당사에서 개인정보를 별도로 저장하거나 이용하지 않습니다.</p>
             <h2>2. 개인정보 파일 현황</h2>
@@ -125,7 +125,7 @@
             <p>당사는 개인정보를 제3자에게 제공하지 않고 있습니다.</p>
             <h2>5. 개인정보처리 위탁</h2>
             <p>당사는 개인정보를 위탁하고 있지 않습니다.</p>
-            <p>단, 봄비의 계정·대화 정보는 Google LLC(Firebase)가 저장·처리하고(10항), 냉장고 털기·멍냥톡의 AI 분석은 Google LLC(Gemini API)가 처리합니다(8항).</p>
+            <p>단, 봄비의 계정·대화 정보는 Google LLC(Firebase)가 저장·처리하고(10항), 냉장고 털기·멍냥톡의 AI 분석은 Google LLC(Gemini API)가 처리합니다(8항). OneTapCopy 의 동기화 데이터는 Cloudflare, Inc.(Cloudflare Workers·D1)가 저장합니다(8항).</p>
             <h2>6. 정보주체의 권리, 의무 및 그 행사방법</h2>
             <p>이용자는 개인정보주체로서 다음과 같은 권리를 행사할 수 있습니다.</p>
             <ul>
@@ -167,6 +167,13 @@
                 <li>제공 항목: 사용자가 분석하려고 찍거나 고른 사진(냉장고 털기) 또는 녹음(멍냥톡)과 분석 요청 문장. 계정·광고식별자는 포함하지 않습니다.</li>
                 <li>전송 경로: 당사의 중계 서버(Cloudflare, Inc. 의 Cloudflare Workers)를 거쳐 Gemini 로 전달되며, 중계 서버는 내용을 저장하지 않습니다. 사용자가 앱에 자신의 Gemini API 키를 넣은 경우에는 Google 로 바로 전송됩니다. Google 에서의 처리는 Gemini API 약관을 따릅니다.</li>
                 <li>분석 결과는 기기 안에만 저장되며 앱을 삭제하면 함께 삭제됩니다.</li>
+            </ul>
+            <p><strong>Cloudflare Workers · D1 (iOS, Android, 웹) — OneTapCopy 클라우드 동기화</strong></p>
+            <ul>
+                <li>제공 회사: Cloudflare, Inc.</li>
+                <li>이용 목적: 사용자가 설정에서 클라우드 동기화를 켠 경우에만, 같은 동기화 키를 넣은 기기와 웹 버전 사이에 문구·카테고리를 동기화합니다. 기본값은 꺼져 있습니다.</li>
+                <li>제공 항목: 동기화 키, 기기에서 AES-256-GCM 으로 암호화한 문구·카테고리 데이터, 저장·최근 접근 시각. 계정·이메일·광고식별자는 받지 않습니다.</li>
+                <li>보관과 삭제: Cloudflare 의 서버(국외일 수 있습니다)에 저장되며, 동기화를 끄거나 앱을 삭제해도 서버의 데이터는 남아 있을 수 있습니다. 동기화 키를 적어 <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> 으로 요청하시면 삭제합니다.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -221,6 +228,16 @@
                 <li>위치 정보는 기기 안에서만 처리되며 당사나 광고·분석 업체에 전송되거나 저장되지 않습니다.</li>
                 <li>즐겨찾기와 설정은 기기에만 저장되며 앱을 삭제하면 함께 삭제됩니다.</li>
             </ul>
+            <p id="taximeter-ko"><strong>택시미터기 (GPS 택시 요금 계산 앱)</strong></p>
+            <ul>
+                <li>위치: 앱을 사용하는 동안 이동 거리와 속도를 재서 택시 요금을 계산하고 지도에 이동 경로를 표시하는 데 사용합니다. 백그라운드 위치는 사용하지 않습니다.</li>
+                <li>위치 정보는 기기 안에서만 처리되며 당사나 광고·분석 업체에 전송되거나 저장되지 않습니다.</li>
+            </ul>
+            <p id="seoulmabeo-ko"><strong>서울 마버 (마을버스 도착 정보 앱)</strong></p>
+            <ul>
+                <li>위치: "정류장" 탭에서 내 주변 정류소를 찾는 데 사용합니다. 허용하지 않아도 정류소 이름 검색과 도착 정보는 쓸 수 있습니다.</li>
+                <li>주변 정류소를 찾을 때 현재 좌표가 서울특별시 버스정보 Open API 로 전송됩니다. 당사나 광고·분석 업체에는 전송되거나 저장되지 않습니다.</li>
+            </ul>
             <h2 id="bombi-ko">10. 회원 가입·채팅이 있는 앱 — 봄비 (랜덤 쪽지)</h2>
             <p>봄비는 다른 이용자와 쪽지·대화를 주고받는 서비스라서, 다른 앱과 달리 아래 정보를 Google Firebase(Authentication, Realtime Database)에 저장합니다. 만 19세 이상만 가입할 수 있습니다.</p>
             <ul>
@@ -255,7 +272,7 @@
             <p>Any changes to this privacy policy will be announced through the app and this website.</p>
             <h2>1. Purpose of Processing Personal Information</h2>
             <p>Our applications are standalone applications that do not collect personal information, operate separate servers, or collect user data.</p>
-            <p>Exceptions: Bombi, which has sign-up and chat features, stores the information described in Section 10 on Google Firebase servers, and the AI analysis features of 냉장고 털기 (fridge photo recipe app) and MeongNyangTalk (pet sound app) send the photo or recording the user chooses to Google Gemini for analysis (Section 8).</p>
+            <p>Exceptions: Bombi, which has sign-up and chat features, stores the information described in Section 10 on Google Firebase servers, and the AI analysis features of 냉장고 털기 (fridge photo recipe app) and MeongNyangTalk (pet sound app) send the photo or recording the user chooses to Google Gemini for analysis (Section 8). OneTapCopy stores snippets encrypted on the device on its sync server (Cloudflare) only when the user turns on cloud sync (Section 8).</p>
             <p>We may collect non-personally identifiable information through iOS and Android service features and reward-based advertising services that cannot be linked to specific individuals.</p>
             <p>We do not separately store or use personal information.</p>
             <h2>2. Personal Information Files</h2>
@@ -271,7 +288,7 @@
             <p>We do not provide personal information to third parties.</p>
             <h2>5. Entrustment of Personal Information Processing</h2>
             <p>We do not entrust the processing of personal information to others.</p>
-            <p>Exceptions: Bombi's account and chat data are stored and processed by Google LLC (Firebase) (Section 10), and the AI analysis in 냉장고 털기 and MeongNyangTalk is processed by Google LLC (Gemini API) (Section 8).</p>
+            <p>Exceptions: Bombi's account and chat data are stored and processed by Google LLC (Firebase) (Section 10), and the AI analysis in 냉장고 털기 and MeongNyangTalk is processed by Google LLC (Gemini API) (Section 8). OneTapCopy's sync data is stored by Cloudflare, Inc. (Cloudflare Workers and D1) (Section 8).</p>
             <h2>6. Rights of Data Subjects</h2>
             <p>Users may exercise the following rights as data subjects:</p>
             <ul>
@@ -313,6 +330,13 @@
                 <li>Data provided: only the photo (냉장고 털기) or recording (MeongNyangTalk) the user takes or selects for analysis, with the analysis request. No account or advertising identifier is included.</li>
                 <li>How it is sent: through our relay server (Cloudflare Workers by Cloudflare, Inc.), which forwards the request to Gemini and does not store it. If the user enters their own Gemini API key in the app, the request goes directly to Google. Google processes the data under the Gemini API terms.</li>
                 <li>Analysis results are stored only on the device and are deleted when the app is deleted.</li>
+            </ul>
+            <p><strong>Cloudflare Workers · D1 (iOS, Android, Web) — OneTapCopy cloud sync</strong></p>
+            <ul>
+                <li>Provider: Cloudflare, Inc.</li>
+                <li>Purpose: only when the user turns on cloud sync in Settings, syncing snippets and categories between devices and the web version that use the same sync key. It is off by default.</li>
+                <li>Data provided: the sync key, snippet and category data encrypted on the device with AES-256-GCM, and the times it was saved and last accessed. No account, email address, or advertising identifier is received.</li>
+                <li>Retention and deletion: the data is stored on Cloudflare's servers (which may be outside your country) and may remain there after sync is turned off or the app is deleted. To have it deleted, email <a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a> with your sync key.</li>
             </ul>
             <p><strong>Firebase Analytics · Remote Config (iOS, Android) — Softsnap</strong></p>
             <ul>
@@ -366,6 +390,16 @@
                 <li>Location: used to show nearby parking lots and charging stations on the map and to calculate distances. If you do not allow it, the map, search, and filters still work.</li>
                 <li>Location data is processed only on the device and is not sent to or stored by us or any advertising or analytics provider.</li>
                 <li>Favorites and settings are stored only on the device and are deleted when the app is deleted.</li>
+            </ul>
+            <p id="taximeter"><strong>택시미터기 (GPS taxi fare meter app)</strong></p>
+            <ul>
+                <li>Location: used while the app is in use to measure distance and speed, calculate the taxi fare, and show the route on the map. Background location is not used.</li>
+                <li>Location data is processed only on the device and is not sent to or stored by us or any advertising or analytics provider.</li>
+            </ul>
+            <p id="seoulmabeo"><strong>서울 마버 (Seoul village bus arrival app)</strong></p>
+            <ul>
+                <li>Location: used on the "정류장" (Stops) tab to find bus stops near you. If you do not allow it, stop search by name and arrival information still work.</li>
+                <li>When finding nearby stops, your current coordinates are sent to the Seoul Metropolitan Government's bus information Open API. They are not sent to or stored by us or any advertising or analytics provider.</li>
             </ul>
             <h2 id="bombi">10. Apps with Sign-up and Chat — Bombi (random message app)</h2>
             <p>Bombi lets users exchange messages with other users, so unlike our other apps it stores the following information on Google Firebase (Authentication and Realtime Database). Only users aged 19 or older can sign up.</p>
