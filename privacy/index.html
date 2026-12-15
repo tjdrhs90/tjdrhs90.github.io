@@ -2177,6 +2177,14 @@
                 contactTexts[lang] + '<a href="mailto:tjdrhs90@gmail.com">tjdrhs90@gmail.com</a>';
         }
 
+        // ?lang=ko 처럼 들어오면 그 언어 탭을 연다. 한국 전용 앱이 링크를 열었는데
+        // 기본 영어 탭이 보이는 문제(무료주차 지도 실기기 QA, 2026-12-15) 때문. 해시를 쓰면
+        // 같은 id(lang-ko)로 스크롤되므로 쿼리로 받는다.
+        (function() {
+            var m = /[?&]lang=([a-z]{2})/.exec(location.search);
+            if (m && document.getElementById('lang-' + m[1])) switchLang(m[1]);
+        })();
+
         // #on-device 로 들어오면 브라우저 언어 탭을 열고 그 언어의 9항으로 스크롤한다
         (function() {
             if (location.hash.indexOf('#on-device') !== 0) return;

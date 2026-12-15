@@ -9,6 +9,7 @@ GitHub Pages 로 나가는 앱 지원·개인정보처리방침 사이트. **공
 - `privacy/silent-camera/index.html` — Softsnap 전용 주소로 12-09 에 잠깐 공개했던 페이지. 규칙(공통 방침 하나, `store-review.md` §4.2)대로 내용은 공통 방침 8항(Firebase Analytics·RevenueCat)·9항(`id="softsnap"`, 다른 언어는 `softsnap-<언어>`)으로 옮겼고, 지금은 `/privacy/#on-device` 로 보내는 안내 페이지다. 지우지 않는다
 - `app-ads.txt` — AdMob 판매자 인증. 지우거나 경로를 바꾸면 광고 수익에 영향이 간다
 - `googlefa95c62fa1b5ab8d.html` — Google Search Console 소유 확인 파일. 지우지 않는다
+- `privacy/?lang=ko` 처럼 `lang` 쿼리를 붙이면 그 언어 탭으로 열린다(기본은 영어). 한국 전용 앱(무료주차 지도)이 이 주소를 쓴다 — 쿼리 처리를 지우지 않는다
 
 ## 주의
 - 이 URL 들은 앱 수십 개의 스토어 등록 정보와 앱 코드에 박혀 있다. 경로를 바꾸지 않는다.
